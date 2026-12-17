@@ -1,11 +1,39 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="QA Engineer no LSBD/UFC, atuando em projetos industriais de diagnóstico de hardware para a Lenovo. Base sólida em desenvolvimento fullstack. Experiência prática com Vitest, GitHub Actions e CI/CD." />
-    <title>Juliano M. R. Alencar | QA & Test Automation Engineer</title>
+    <title>Juliano Alencar — QA Analyst & Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfólio de Juliano Alencar — Analista de QA no LSBD/UFC (projetos Lenovo Diagnostics) e estudante de Ciência da Computação. Engenharia de qualidade, automação E2E, testes de mutação e produtos em produção."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Juliano Alencar — QA Analyst & Software Engineer" />
+    <meta
+      property="og:description"
+      content="Analista de QA no LSBD/UFC (Lenovo Diagnostics). Engenharia de qualidade, automação de testes e software em produção."
+    />
+    <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E110F" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

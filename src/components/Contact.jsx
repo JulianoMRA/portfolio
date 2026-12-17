@@ -1,84 +1,95 @@
-import './Contact.css'
 import { useState } from 'react'
+import { ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
-import { useReveal } from '../hooks/useReveal'
-
-const EMAIL = 'julianomelorodriguesalencar@gmail.com'
+import { CONTACT } from '../data/profile'
+import { Reveal } from './MotionPrimitives'
+import './Contact.css'
 
 const Contact = () => {
-    const { t } = useLanguage()
-    const ref = useReveal()
+    const { t, pick } = useLanguage()
     const [copied, setCopied] = useState(false)
 
-    const copy = async (e) => {
-        e.stopPropagation()
+    const handleCopy = async () => {
         try {
-            await navigator.clipboard.writeText(EMAIL)
+            await navigator.clipboard.writeText(CONTACT.email)
             setCopied(true)
-            setTimeout(() => setCopied(false), 1800)
+            setTimeout(() => setCopied(false), 2000)
         } catch {
-            /* ignore */
+            // fallback ignored if clipboard blocked
         }
     }
 
     return (
-        <section id="contact" className="contact">
-            <div className="wrap">
-                <header className="sec-head contact__head reveal" ref={ref}>
-                    <span className="sec-head__num">05 / 05</span>
-                    <div>
-                        <span className="kicker contact__kicker">{t('contact.kicker')}</span>
-                    </div>
-                    <span className="sec-head__meta">
-                        <span className="pill pill--pass"><span className="pill__dot" />online</span>
-                    </span>
-                </header>
+        <section id="contact" className="section section--bordered contact">
+            <div className="container">
+                <Reveal className="contact-panel">
+                    <div className="contact-panel__main">
+                        <span className="eyebrow">{t('contact.eyebrow')}</span>
+                        <h2 className="section-title contact-panel__title">
+                            {t('contact.titleA')} <em>{t('contact.titleAccent')}</em>
+                        </h2>
+                        <p className="section-lead">{t('contact.lead')}</p>
 
-                <h2 className="contact__title">
-                    {t('contact.title_a')}
-                    <em>{t('contact.title_em')}</em>
-                    <br />
-                    {t('contact.title_b')}
-                </h2>
-                <p className="contact__sub">{t('contact.subtitle')}</p>
-
-                <div className="contact__grid">
-                    <div>
-                        <div className="contact__email">
-                            <a className="contact__email-addr" href={`mailto:${EMAIL}`}>
-                                {EMAIL}
+                        <div className="contact-panel__email-row">
+                            <a href={`mailto:${CONTACT.email}`} className="contact-panel__email">
+                                <Mail size={18} />
+                                <span>{CONTACT.email}</span>
                             </a>
-                            <button className="contact__copy" onClick={copy}>
-                                {copied ? t('contact.copied') : t('contact.copy')}
+                            <button
+                                type="button"
+                                className={`btn ${copied ? 'btn--primary' : 'btn--secondary'}`}
+                                onClick={handleCopy}
+                            >
+                                {copied ? <Check size={16} /> : <Copy size={16} />}
+                                <span>{copied ? t('contact.copied') : t('contact.copyEmail')}</span>
                             </button>
                         </div>
                     </div>
-                    <div className="contact__social">
-                        <span className="contact__social-label">{'// '}{t('contact.social')}</span>
-                        <a
-                            href="https://linkedin.com/in/julianomra"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="contact__social-link"
-                        >
-                            <span>LinkedIn</span>
-                            <span>↗</span>
-                        </a>
-                        <a
-                            href="https://github.com/JulianoMRA"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="contact__social-link"
-                        >
-                            <span>GitHub</span>
-                            <span>↗</span>
-                        </a>
-                        <a href={`mailto:${EMAIL}`} className="contact__social-link">
-                            <span>Email</span>
-                            <span>↗</span>
-                        </a>
-                    </div>
-                </div>
+
+                    <aside className="contact-panel__aside">
+                        <span className="contact-panel__aside-label">{t('contact.channels')}</span>
+                        <ul className="contact-links">
+                            <li>
+                                <a
+                                    href={CONTACT.linkedin}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="contact-link"
+                                >
+                                    <div>
+                                        <strong>LinkedIn</strong>
+                                        <span>linkedin.com/in/julianomra</span>
+                                    </div>
+                                    <ArrowUpRight size={17} />
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href={CONTACT.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="contact-link"
+                                >
+                                    <div>
+                                        <strong>GitHub</strong>
+                                        <span>github.com/JulianoMRA</span>
+                                    </div>
+                                    <ArrowUpRight size={17} />
+                                </a>
+                            </li>
+                            <li>
+                                <a href={CONTACT.cvPath} download className="contact-link">
+                                    <div>
+                                        <strong>{t('contact.downloadCv')}</strong>
+                                        <span>{t('contact.cvNote')}</span>
+                                    </div>
+                                    <FileText size={17} />
+                                </a>
+                            </li>
+                        </ul>
+                        <p className="contact-panel__loc">{pick(CONTACT.location)}</p>
+                    </aside>
+                </Reveal>
             </div>
         </section>
     )

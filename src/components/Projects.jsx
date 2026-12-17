@@ -1,118 +1,171 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, Lock } from 'lucide-react'
+import { useLanguage } from '../contexts/LanguageContext'
+import { FEATURED_PROJECTS, MORE_PROJECTS } from '../data/projects'
+import DeviceFrame from './DeviceFrame'
+import { ParallaxStage, Reveal } from './MotionPrimitives'
 import './Projects.css'
-import { useState } from 'react'
-import { useLanguage, PROJECTS } from '../contexts/LanguageContext'
-import { useReveal } from '../hooks/useReveal'
-import { Check } from './Check'
 
 const Projects = () => {
-    const { t, language } = useLanguage()
-    const headRef = useReveal()
-    const [expanded, setExpanded] = useState(null)
+    const { t, pick } = useLanguage()
 
     return (
-        <section id="work" className="work">
-            <div className="wrap">
-                <header className="sec-head reveal" ref={headRef}>
-                    <span className="sec-head__num">03 / 05</span>
-                    <div>
-                        <span className="kicker">{t('work.kicker')}</span>
-                        <h2 className="sec-head__title">{t('work.title')}</h2>
-                    </div>
-                </header>
+        <section id="work" className="section section--bordered work">
+            <div className="container">
+                <Reveal className="section-header">
+                    <span className="eyebrow">{t('work.eyebrow')}</span>
+                    <h2 className="section-title">
+                        {t('work.titleA')} <em>{t('work.titleAccent')}</em>
+                    </h2>
+                    <p className="section-lead">{t('work.lead')}</p>
+                </Reveal>
 
-                <p className="work__intro">{t('work.subtitle')}</p>
-
-                <div className="work__list">
-                    {PROJECTS.map((p, i) => (
-                        <ProjectRow
-                            key={p.key}
-                            project={p}
-                            index={i}
-                            lang={language}
+                <div className="work__featured">
+                    {FEATURED_PROJECTS.map((project, index) => (
+                        <FeaturedProjectRow
+                            key={project.slug}
+                            project={project}
+                            reversed={index % 2 === 1}
                             t={t}
-                            expanded={expanded === p.key}
-                            onToggle={() => setExpanded(expanded === p.key ? null : p.key)}
+                            pick={pick}
                         />
                     ))}
+                </div>
+
+                <div className="work__more">
+                    <Reveal className="work__more-head">
+                        <span className="eyebrow">{t('work.moreEyebrow')}</span>
+                        <h3 className="work__more-title display-serif">{t('work.moreTitle')}</h3>
+                        <p className="work__more-lead">{t('work.moreLead')}</p>
+                    </Reveal>
+
+                    <div className="work__more-grid">
+                        {MORE_PROJECTS.map((project, idx) => (
+                            <Reveal key={project.slug} delay={idx * 0.08} className="more-card-wrap">
+                                <article className="more-card">
+                                    <Link
+                                        to={`/projetos/${project.slug}`}
+                                        className="more-card__media"
+                                        aria-label={`${pick(project.title)} — ${t('work.readCase')}`}
+                                    >
+                                        <DeviceFrame project={project} compact />
+                                    </Link>
+                                    <div className="more-card__body">
+                                        <div className="more-card__meta">
+                                            <span className="more-card__cat">{pick(project.category)}</span>
+                                            <span className="chip chip--mono">{project.version}</span>
+                                        </div>
+                                        <h4 className="more-card__title">
+                                            <Link to={`/projetos/${project.slug}`}>{pick(project.title)}</Link>
+                                        </h4>
+                                        <p className="more-card__summary">{pick(project.summary)}</p>
+
+                                        <div className="more-card__metrics">
+                                            {project.metrics.map((m, i) => (
+                                                <div key={i} className="more-card__metric">
+                                                    <strong className="tnum">{m.value}</strong>
+                                                    <span>{pick(m.label)}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        <div className="more-card__actions">
+                                            <Link to={`/projetos/${project.slug}`} className="case-link">
+                                                <span>{t('work.readCase')}</span>
+                                                <ArrowRight size={15} />
+                                            </Link>
+                                            {project.liveUrl && (
+                                                <a
+                                                    href={project.liveUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="ext-link"
+                                                >
+                                                    <span>{t('work.liveLabel')}</span>
+                                                    <ArrowUpRight size={14} />
+                                                </a>
+                                            )}
+                                        </div>
+                                    </div>
+                                </article>
+                            </Reveal>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>
     )
 }
 
-const ProjectRow = ({ project, index, lang, t, expanded, onToggle }) => {
-    const ref = useReveal()
-    return (
-        <article
-            className={`project reveal ${expanded ? 'expanded' : ''}`}
-            ref={ref}
-            onClick={onToggle}
-        >
-            <div className="project__num">P-{String(index + 1).padStart(2, '0')}</div>
-            <div className="project__main">
-                <div className="project__head">
-                    <span className="project__year-chip">{project.year}</span>
-                    <span className="project__type">{project.type[lang]}</span>
-                    <span className="pill pill--pass">passing</span>
-                </div>
-                <h3 className="project__title">{project.title[lang]}</h3>
-                <p className="project__subtitle">{project.subtitle[lang]}</p>
-                <div className="project__tags">
-                    {project.tags.map((tag) => (
-                        <span key={tag} className="project__tag">{tag}</span>
-                    ))}
-                </div>
-                {project.suite && (
-                    <div className="project__suite">
-                        <Check />
-                        <span>{project.suite}</span>
-                    </div>
+const FeaturedProjectRow = ({ project, reversed, t, pick }) => (
+    <Reveal as="article" className={`showcase ${reversed ? 'is-reversed' : ''}`}>
+        <div className="showcase__visual">
+            <Link
+                to={`/projetos/${project.slug}`}
+                className="showcase__visual-link"
+                aria-label={`${pick(project.title)} — ${t('work.readCase')}`}
+            >
+                <ParallaxStage offset={22}>
+                    <DeviceFrame project={project} />
+                </ParallaxStage>
+            </Link>
+        </div>
+
+        <div className="showcase__content">
+            <div className="showcase__top">
+                <span className="showcase__cat">{pick(project.category)}</span>
+                <span className="chip chip--mono">{project.version}</span>
+                {project.visibility === 'private' && (
+                    <span className="chip">
+                        <Lock size={11} />
+                        {t('work.privateRepo')}
+                    </span>
                 )}
             </div>
-            <div className="project__metric">
-                <span className="project__metric-value">{project.metric.value}</span>
-                <span className="project__metric-label">{project.metric.label[lang]}</span>
-                {project.coverage != null && (
-                    <div className="project__coverage">
-                        <div className="project__coverage-bar">
-                            <div
-                                className="project__coverage-fill"
-                                style={{ width: `${project.coverage}%` }}
-                            />
-                        </div>
-                        <span className="project__coverage-label">cov · {project.coverage}%</span>
+
+            <h3 className="showcase__title">
+                <Link to={`/projetos/${project.slug}`}>{pick(project.title)}</Link>
+            </h3>
+
+            <p className="showcase__tagline">{pick(project.tagline)}</p>
+            <p className="showcase__summary">{pick(project.summary)}</p>
+
+            <dl className="showcase__metrics">
+                {project.metrics.map((metric, idx) => (
+                    <div key={idx} className="showcase__metric">
+                        <dt className="tnum">{metric.value}</dt>
+                        <dd>{pick(metric.label)}</dd>
                     </div>
+                ))}
+            </dl>
+
+            <ul className="showcase__tags" aria-label="Stack">
+                {project.tags.slice(0, 6).map((tag) => (
+                    <li key={tag} className="chip">
+                        {tag}
+                    </li>
+                ))}
+            </ul>
+
+            <div className="showcase__actions">
+                <Link to={`/projetos/${project.slug}`} className="btn btn--primary">
+                    <span>{t('work.readCase')}</span>
+                    <ArrowRight size={16} className="btn__arrow" />
+                </Link>
+                {project.liveUrl && (
+                    <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn--secondary"
+                    >
+                        <span>{t('work.liveLabel')}</span>
+                        <ArrowUpRight size={16} />
+                    </a>
                 )}
             </div>
-            <div className="project__details">
-                <div className="project__details-inner">
-                    {project.details[lang]}
-                    <div className="project__details-links">
-                        <a
-                            className="project__details-link"
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            {t('work.view')} <span>→</span>
-                        </a>
-                        {project.liveUrl && (
-                            <a
-                                className="project__details-link"
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                {t('work.play')} <span>↗</span>
-                            </a>
-                        )}
-                    </div>
-                </div>
-            </div>
-        </article>
-    )
-}
+        </div>
+    </Reveal>
+)
 
 export default Projects

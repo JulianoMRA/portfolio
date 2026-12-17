@@ -1,64 +1,42 @@
+import { useLanguage } from '../contexts/LanguageContext'
+import { ParallaxStage, Reveal } from './MotionPrimitives'
 import './About.css'
-import { useLanguage, FACTS } from '../contexts/LanguageContext'
-import { useReveal } from '../hooks/useReveal'
 
 const About = () => {
     const { t } = useLanguage()
-    const headRef = useReveal()
-    const factsRef = useReveal()
 
     return (
-        <section id="about" className="about">
-            <div className="wrap">
-                <header className="sec-head reveal" ref={headRef}>
-                    <span className="sec-head__num">01 / 05</span>
-                    <div>
-                        <span className="kicker">{t('about.kicker')}</span>
-                        <h2 className="sec-head__title">{t('about.title')}</h2>
-                    </div>
-                </header>
+        <section id="about" className="section section--bordered about">
+            <div className="container">
+                <div className="about__layout">
+                    <Reveal className="about__portrait-col">
+                        <ParallaxStage offset={18}>
+                            <figure className="portrait-frame">
+                                <div className="portrait-frame__img-wrap">
+                                    <img
+                                        src="/foto-perfil.jpg"
+                                        alt="Juliano Alencar"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <figcaption className="portrait-frame__caption">
+                                    <span>{t('about.caption')}</span>
+                                </figcaption>
+                            </figure>
+                        </ParallaxStage>
+                    </Reveal>
 
-                <div className="about__grid">
-                    <aside className="about__label">{'// '}{t('about.label')}</aside>
-                    <div className="about__prose">
-                        <p>
-                            <strong>{t('about.p1_bold')}</strong>
-                            {t('about.p1')}
-                        </p>
-                        <p>{t('about.p2')}</p>
-                        <p>{t('about.p3')}</p>
-                    </div>
-                </div>
-
-                <div className="about__facts reveal-stagger" ref={factsRef}>
-                    <div className="about__fact" data-key="01">
-                        <span className="about__fact-value">
-                            {FACTS.projects}
-                            <em>{FACTS.projectsSuffix}</em>
-                        </span>
-                        <span className="about__fact-label">{t('about.facts.projects')}</span>
-                    </div>
-                    <div className="about__fact" data-key="02">
-                        <span className="about__fact-value">
-                            {FACTS.tests}
-                            <em>{FACTS.testsSuffix}</em>
-                        </span>
-                        <span className="about__fact-label">{t('about.facts.tests')}</span>
-                    </div>
-                    <div className="about__fact" data-key="03">
-                        <span className="about__fact-value">
-                            {FACTS.events}
-                            <em>{FACTS.eventsSuffix}</em>
-                        </span>
-                        <span className="about__fact-label">{t('about.facts.events')}</span>
-                    </div>
-                    <div className="about__fact" data-key="04">
-                        <span className="about__fact-value">
-                            {FACTS.years}
-                            <em>{FACTS.yearsSuffix}</em>
-                        </span>
-                        <span className="about__fact-label">{t('about.facts.years')}</span>
-                    </div>
+                    <Reveal delay={0.1} className="about__text-col">
+                        <span className="eyebrow">{t('about.eyebrow')}</span>
+                        <h2 className="section-title about__title">
+                            {t('about.titleA')} <em>{t('about.titleAccent')}</em>
+                        </h2>
+                        <div className="about__prose">
+                            <p>{t('about.p1')}</p>
+                            <p>{t('about.p2')}</p>
+                            <p>{t('about.p3')}</p>
+                        </div>
+                    </Reveal>
                 </div>
             </div>
         </section>
