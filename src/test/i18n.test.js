@@ -1,6 +1,7 @@
 import { UI } from '../data/ui'
 import { PROJECTS } from '../data/projects'
 import { CREDENTIALS, EXPERIENCES, PILLARS, TOOLBOX } from '../data/profile'
+import { findEditorialViolations } from '../../vault/schema.mjs'
 
 function collectKeys(obj, prefix = '') {
     return Object.entries(obj).flatMap(([key, value]) => {
@@ -24,15 +25,19 @@ function assertLocalized(node, label) {
 }
 
 describe('i18n parity & data integrity', () => {
-    it('keeps identical translation keys between PT and EN', () => {
+    it('keeps identical translation keys between PT and EN and zero forbidden dashes/emojis', () => {
         const ptKeys = collectKeys(UI.pt).sort()
         const enKeys = collectKeys(UI.en).sort()
         expect(ptKeys).toEqual(enKeys)
+        expect(findEditorialViolations(UI, 'UI', true)).toEqual([])
     })
 
-    it('provides both PT and EN copy across all projects and unique slugs', () => {
+    it('provides both PT and EN copy across all site-visible projects and unique slugs', () => {
         const slugs = PROJECTS.map((p) => p.slug)
         expect(new Set(slugs).size).toBe(slugs.length)
+        expect(slugs).toContain('coup-online')
+        expect(slugs).not.toContain('ig-following-cleaner')
+
         PROJECTS.forEach((project) => {
             assertLocalized(project.category, `${project.slug}.category`)
             assertLocalized(project.tagline, `${project.slug}.tagline`)

@@ -1,0 +1,70 @@
+{
+    "name": "Juliano Alencar",
+    "fullName": "Juliano Melo Rodrigues Alencar",
+    "email": "julianomelorodriguesalencar@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/julianomra",
+    "github": "https://github.com/JulianoMRA",
+    "portfolioUrl": "https://portfolio-one-lake-ao6gfuy4lv.vercel.app",
+    "location": {
+        "pt": "Fortaleza, CE, Brasil",
+        "en": "Fortaleza, Brazil"
+    },
+    "shortLocation": {
+        "pt": "Fortaleza, CE",
+        "en": "Fortaleza, Brazil"
+    },
+    "cvFiles": {
+        "dev": {
+            "pt": "/curriculo-dev-pt.pdf",
+            "en": "/curriculo-dev-en.pdf"
+        },
+        "qa": {
+            "pt": "/curriculo-qa-pt.pdf",
+            "en": "/curriculo-qa-en.pdf"
+        }
+    },
+    "headlines": {
+        "dev": {
+            "pt": "Desenvolvedor de Software Fullstack | TypeScript, Next.js, React, Electron & Python",
+            "en": "Fullstack Software Developer | TypeScript, Next.js, React, Electron & Python"
+        },
+        "qa": {
+            "pt": "Analista de QA & Automação de Testes | Certificado ISTQB CTFL | Playwright, Vitest & pytest",
+            "en": "QA & Test Automation Analyst | ISTQB CTFL Certified | Playwright, Vitest & pytest"
+        }
+    },
+    "summaries": {
+        "dev": {
+            "pt": "Desenvolvedor de Software Fullstack (Ciência da Computação na UFC, 6º semestre concluído) com plataformas web e sistemas desktop em produção diária e contratos comerciais ativos. Também Analista de QA no LSBD/UFC (Projeto LDE, Lenovo) e certificado ISTQB CTFL, integrando TDD, Playwright E2E, Vitest, pytest e CI/CD à engenharia de produto.",
+            "en": "Fullstack Software Developer (B.Sc. in Computer Science at UFC, 6th semester completed) delivering daily-use web platforms and desktop applications under active commercial contracts. Also a QA Analyst at LSBD/UFC (Project LDE, Lenovo) and ISTQB CTFL certified, embedding TDD, Playwright E2E, Vitest, pytest, and CI/CD into product engineering."
+        },
+        "qa": {
+            "pt": "Analista de Testes / QA certificado ISTQB CTFL (ID 26-CTFL-16566-BR) no LSBD/UFC (Projeto LDE, Lenovo), com experiência em planos e casos de teste em inglês, regressão e exploratórios em hardware real. Base sólida em desenvolvimento e automação com Playwright (Web e Electron), Vitest, pytest, testes de mutação (Stryker), acessibilidade WCAG (axe-core) e CI/CD.",
+            "en": "ISTQB CTFL certified QA / Test Analyst (ID 26-CTFL-16566-BR) at LSBD/UFC (Project LDE, Lenovo), experienced in authoring English test plans and cases and running regression and exploratory testing on real hardware. Strong software engineering and test automation background across Playwright (Web & Electron), Vitest, pytest, mutation testing (Stryker), WCAG accessibility (axe-core), and CI/CD."
+        }
+    },
+    "languages": [
+        {
+            "id": "pt",
+            "name": {
+                "pt": "Português",
+                "en": "Portuguese"
+            },
+            "level": {
+                "pt": "Nativo",
+                "en": "Native"
+            }
+        },
+        {
+            "id": "en",
+            "name": {
+                "pt": "Inglês",
+                "en": "English"
+            },
+            "level": {
+                "pt": "Avançado: documentação técnica e rotina de QA 100% em inglês",
+                "en": "Advanced: 100% English technical documentation and daily QA workflow"
+            }
+        }
+    ]
+}

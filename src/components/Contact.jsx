@@ -6,8 +6,10 @@ import { Reveal } from './MotionPrimitives'
 import './Contact.css'
 
 const Contact = () => {
-    const { t, pick } = useLanguage()
+    const { language, t, pick } = useLanguage()
     const [copied, setCopied] = useState(false)
+    const devCvHref = CONTACT.cvFiles?.dev?.[language] || CONTACT.cvPath
+    const qaCvHref = CONTACT.cvFiles?.qa?.[language] || CONTACT.cvPath
 
     const handleCopy = async () => {
         try {
@@ -78,10 +80,19 @@ const Contact = () => {
                                 </a>
                             </li>
                             <li>
-                                <a href={CONTACT.cvPath} download className="contact-link">
+                                <a href={devCvHref} download className="contact-link">
                                     <div>
                                         <strong>{t('contact.downloadCv')}</strong>
                                         <span>{t('contact.cvNote')}</span>
+                                    </div>
+                                    <FileText size={17} />
+                                </a>
+                            </li>
+                            <li>
+                                <a href={qaCvHref} download className="contact-link contact-link--subtle">
+                                    <div>
+                                        <strong>{t('contact.downloadCvQa')}</strong>
+                                        <span>{t('contact.cvQaNote')}</span>
                                     </div>
                                     <FileText size={17} />
                                 </a>

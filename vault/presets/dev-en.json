@@ -1,0 +1,42 @@
+{
+    "id": "base-dev-en",
+    "lens": "dev",
+    "lang": "en",
+    "experiences": [
+        {
+            "id": "lsbd",
+            "bulletIds": [
+                "lsbd-test-cases",
+                "lsbd-hardware-exploratory",
+                "lsbd-bug-triage",
+                "lsbd-peer-review"
+            ]
+        }
+    ],
+    "leadership": [
+        {
+            "id": "pet",
+            "bulletIds": ["pet-cv-compact"]
+        },
+        {
+            "id": "ceos",
+            "bulletIds": ["ceos-cv-compact"]
+        }
+    ],
+    "projects": [
+        {
+            "slug": "selvagem",
+            "bulletIds": ["selvagem-dev-contract", "selvagem-dev-intermed"]
+        },
+        {
+            "slug": "van-bijoux",
+            "bulletIds": ["vanbijoux-dev-erp", "vanbijoux-dev-ipc"]
+        },
+        {
+            "slug": "tally",
+            "bulletIds": ["tally-dev-arch", "tally-dev-quality"]
+        }
+    ],
+    "skillRowIds": ["dev-languages-web", "dev-data-infra", "dev-quality"],
+    "credentialIds": ["ufc", "istqb-ctfl", "cs50w"]
+}

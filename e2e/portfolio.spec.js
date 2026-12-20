@@ -41,16 +41,16 @@ test.describe('Portfolio E2E & WCAG Accessibility', () => {
 
         // Toggle EN
         await page.getByRole('button', { name: /Mudar idioma para inglês/i }).click()
-        await expect(page.getByRole('heading', { level: 1 })).toContainText('Quality is not')
+        await expect(page.getByRole('heading', { level: 1 })).toContainText('Production software')
 
-        // Open Tally Case Study
-        await page.goto('/projetos/tally', { waitUntil: 'networkidle' })
-        await expect(page.getByRole('heading', { level: 1, name: 'Tally' })).toBeVisible()
-
-        // Navigate to next Case Study (Selvagem)
-        await page.locator('.case-next__link').click()
-        await expect(page).toHaveURL(/\/projetos\/selvagem/)
+        // Open Selvagem Case Study
+        await page.goto('/projetos/selvagem', { waitUntil: 'networkidle' })
         await expect(page.getByRole('heading', { level: 1 })).toContainText('Atlética Selvagem')
+
+        // Navigate to next Case Study (VanBijouxSys)
+        await page.locator('.case-next__link').click()
+        await expect(page).toHaveURL(/\/projetos\/van-bijoux/)
+        await expect(page.getByRole('heading', { level: 1, name: 'VanBijouxSys' })).toBeVisible()
     })
 
     test('passes WCAG AA axe-core checks in both Light and Dark themes', async ({ page }) => {

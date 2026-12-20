@@ -1,0 +1,42 @@
+{
+    "id": "base-qa-pt",
+    "lens": "qa",
+    "lang": "pt",
+    "experiences": [
+        {
+            "id": "lsbd",
+            "bulletIds": [
+                "lsbd-test-cases",
+                "lsbd-hardware-exploratory",
+                "lsbd-bug-triage",
+                "lsbd-peer-review"
+            ]
+        }
+    ],
+    "leadership": [
+        {
+            "id": "pet",
+            "bulletIds": ["pet-cv-compact"]
+        },
+        {
+            "id": "ceos",
+            "bulletIds": ["ceos-cv-compact"]
+        }
+    ],
+    "projects": [
+        {
+            "slug": "tally",
+            "bulletIds": ["tally-qa-tdd-mutation", "tally-qa-e2e-a11y"]
+        },
+        {
+            "slug": "selvagem",
+            "bulletIds": ["selvagem-qa-suites", "selvagem-qa-guards"]
+        },
+        {
+            "slug": "financas-sync",
+            "bulletIds": ["financas-qa-pytest", "financas-qa-privacy"]
+        }
+    ],
+    "skillRowIds": ["qa-testing", "qa-tools-ci", "qa-dev-stack"],
+    "credentialIds": ["ufc", "istqb-ctfl", "cs50w"]
+}

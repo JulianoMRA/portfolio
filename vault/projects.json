@@ -1,0 +1,1439 @@
+[
+    {
+        "slug": "selvagem",
+        "sitePlacement": "featured",
+        "year": "2026",
+        "version": "Fase 1 · Contrato",
+        "category": {
+            "pt": "Web PWA · Plataforma sob contrato",
+            "en": "Web PWA · Contracted Platform"
+        },
+        "title": {
+            "pt": "Atlética Selvagem: Plataforma & Intermed",
+            "en": "Atlética Selvagem: Platform & Intermed"
+        },
+        "tagline": {
+            "pt": "Da aplicação ao vivo no X Intermed NE ao contrato anual da plataforma PWA em produção, apoiada por 394 arquivos de teste.",
+            "en": "From a live tournament web app at X Intermed NE to a contracted year-round PWA platform backed by 394 test files."
+        },
+        "summary": {
+            "pt": "Duas entregas encadeadas para a Atlética Selvagem (Medicina UFC): primeiro o sistema web usado ao vivo no X Intermed 2026; a partir do sucesso em campo, o contrato comercial da plataforma anual (svg-sys) para contas, associação, carteirinha digital, eventos, loja e gestão da diretoria.",
+            "en": "Two connected deliveries for Atlética Selvagem (UFC Medicine): first the live X Intermed 2026 tournament system; following its field performance, a formal commercial contract to build the year-round PWA platform (svg-sys) covering memberships, digital IDs, events, store, and board operations."
+        },
+        "role": {
+            "pt": "Engenheiro de Software Fullstack (Contrato Comercial)",
+            "en": "Fullstack Software Engineer (Commercial Contract)"
+        },
+        "period": {
+            "pt": "Out 2026 - Set 2027 (5 fases)",
+            "en": "Oct 2026 - Sep 2027 (5 phases)"
+        },
+        "status": {
+            "pt": "Fase 1 em produção (aaaselvagem.netlify.app) · Intermed concluído",
+            "en": "Phase 1 in production (aaaselvagem.netlify.app) · Intermed completed"
+        },
+        "visibility": "private",
+        "github": null,
+        "liveUrl": "https://aaaselvagem.netlify.app",
+        "secondaryLiveUrl": "https://svg-nu-five.vercel.app",
+        "accentColor": "#9E2A2B",
+        "frameType": "hybrid-web",
+        "coverLight": "/projects/svgsys-home-desktop.png",
+        "coverDark": "/projects/svgsys-home-desktop.png",
+        "secondaryCover": "/projects/agenda-svg-mobile.png",
+        "coverAlt": {
+            "pt": "Plataforma web da Atlética Selvagem (svg-sys) ao lado da versão mobile da Agenda do X Intermed 2026",
+            "en": "Atlética Selvagem web platform (svg-sys) paired with the mobile X Intermed 2026 schedule app"
+        },
+        "metrics": [
+            {
+                "value": "5 fases",
+                "label": {
+                    "pt": "contrato comercial ativo",
+                    "en": "active commercial contract"
+                }
+            },
+            {
+                "value": "394",
+                "label": {
+                    "pt": "arquivos de teste (svg-sys)",
+                    "en": "test files (svg-sys)"
+                }
+            },
+            {
+                "value": "53",
+                "label": {
+                    "pt": "suítes na Agenda Intermed",
+                    "en": "Intermed Agenda suites"
+                }
+            },
+            {
+                "value": "PWA",
+                "label": {
+                    "pt": "Next.js + Neon + Drizzle",
+                    "en": "Next.js + Neon + Drizzle"
+                }
+            }
+        ],
+        "tags": [
+            "Next.js",
+            "TypeScript",
+            "Drizzle ORM",
+            "PostgreSQL (Neon)",
+            "Upstash Redis",
+            "PGlite",
+            "Vitest",
+            "Playwright"
+        ],
+        "story": {
+            "overview": {
+                "pt": [
+                    "A parceria começou no X Intermed Nordeste 2026 em Sobral (CE) com a Agenda da Selvagem (svg-nu-five.vercel.app, 135 commits): uma aplicação Next.js e Upstash Redis usada pela delegação durante o campeonato para consultar jogos, resultados, locais, avisos e painel /admin com simulação de classificação e exportação CSV.",
+                    "A precisão em tempo real durante todo o torneio originou meu primeiro contrato comercial de desenvolvimento de software (nov/2026 a set/2027, dividido em 5 fases): o svg-sys (aaaselvagem.netlify.app), PWA que centraliza contas, associação com elegibilidade automática e carteirinha digital (Fase 1 entregue em dez/2026), além de esportes/treinos, eventos/ingressos, loja/pontos e gestão interna da diretoria."
+                ],
+                "en": [
+                    "The partnership began at X Intermed Nordeste 2026 with the Selvagem Tournament Agenda (svg-nu-five.vercel.app, 135 commits): a Next.js and Upstash Redis web app used live by the delegation for match schedules, venues, announcements, and a protected /admin panel with standings simulation and CSV export.",
+                    "Field reliability across the entire tournament originated my first commercial software contract (Nov 2026 to Sep 2027, structured in 5 phases): svg-sys (aaaselvagem.netlify.app), a PWA unifying accounts, automated membership pricing, and digital student ID cards (Phase 1 shipped in Dec 2026), expanding into sports attendance, events/tickets, store/points, and board management."
+                ]
+            },
+            "architecture": {
+                "pt": [
+                    "Next.js App Router em TypeScript estrito, persistência relacional com Drizzle ORM sobre PostgreSQL serverless (Neon em produção na Netlify e PGlite em memória nos testes), autenticação e controle de sessão por perfil de diretoria.",
+                    "Design system próprio com 29 componentes adaptados à identidade da atlética, fila controlada de disparo de e-mails por ambiente e na Agenda do Intermed camada de baixa latência em Upstash Redis na Vercel."
+                ],
+                "en": [
+                    "Next.js App Router in strict TypeScript, relational persistence with Drizzle ORM targeting serverless PostgreSQL (Neon in Netlify production and in-memory PGlite in tests), plus role-based session access across board departments.",
+                    "Custom 29-component design system built for the athletic brand, environment-aware email dispatch quotas, and on the Intermed Agenda a low-latency Upstash Redis data layer deployed on Vercel."
+                ]
+            },
+            "qaHighlights": {
+                "pt": [
+                    {
+                        "title": "394 arquivos de teste sobre PostgreSQL real em memória",
+                        "body": "Suítes de domínio e integração rodam no Vitest contra PGlite (semântica real de PostgreSQL sem mocks frágeis), combinadas com Playwright E2E validando jornadas completas em mobile (375px) e desktop (1280px)."
+                    },
+                    {
+                        "title": "Travas automatizadas protegendo dados de produção",
+                        "body": "Os runners bloqueiam execução acidental contra o banco Neon de produção: todo ciclo E2E sobe snapshot PGlite isolado com dados sintéticos RFC 2606, reservando testes somente leitura para verificação de deploy."
+                    },
+                    {
+                        "title": "Regras de campeonato verificadas sob uso real",
+                        "body": "Na Agenda do Intermed, 53 arquivos de teste Vitest blindaram pontuação, punições, critérios de desempate e exportação CSV, batendo 100% com a planilha oficial da delegação do primeiro jogo à final."
+                    },
+                    {
+                        "title": "Acessibilidade e revisão visual sistemática",
+                        "body": "Anéis de foco visíveis dentro de componentes com cantos chanfrados, contraste validado e checklist visual por rota antes de cada entrega contratual."
+                    }
+                ],
+                "en": [
+                    {
+                        "title": "394 test files running against in-memory PostgreSQL",
+                        "body": "Domain and integration suites run in Vitest over PGlite (true PostgreSQL semantics without brittle mocks), paired with Playwright E2E suites verifying full user journeys on mobile (375px) and desktop (1280px)."
+                    },
+                    {
+                        "title": "Automated guards protecting production databases",
+                        "body": "Test runners enforce hard guards preventing accidental writes against production Neon instances: every E2E run boots an isolated PGlite snapshot seeded with RFC 2606 synthetic records."
+                    },
+                    {
+                        "title": "Tournament rules field-proven under live traffic",
+                        "body": "On the Intermed Agenda, 53 Vitest suites protected scoring rules, penalties, tie-breakers, and CSV exports, matching the delegation's official standings sheet from opening game to finals."
+                    },
+                    {
+                        "title": "Accessibility and structured visual sign-off",
+                        "body": "Accessible focus rings engineered inside chamfered clip-path components, verified contrast, and per-route visual checks ahead of each phase delivery."
+                    }
+                ]
+            }
+        },
+        "gallery": [
+            {
+                "srcLight": "/projects/svgsys-home-desktop.png",
+                "srcDark": "/projects/svgsys-home-desktop.png",
+                "caption": {
+                    "pt": "Plataforma Selvagem (svg-sys): vitrine pública com identidade da atlética e planos dinâmicos por perfil.",
+                    "en": "Selvagem Platform (svg-sys): public home with bespoke athletic branding and dynamic membership tiers."
+                }
+            },
+            {
+                "srcLight": "/projects/svgsys-associacao-desktop.png",
+                "srcDark": "/projects/svgsys-associacao-desktop.png",
+                "caption": {
+                    "pt": "Fluxo de Associação: elegibilidade automática (calouro, efetivo, ex-sócio) e emissão de carteirinha digital.",
+                    "en": "Membership flow: automated eligibility pricing (freshman, board member, returning) and mobile digital ID card."
+                }
+            },
+            {
+                "srcLight": "/projects/agenda-svg-desktop.png",
+                "srcDark": "/projects/agenda-svg-desktop.png",
+                "caption": {
+                    "pt": "Agenda da Selvagem (X Intermed NE 2026): sistema em produção que originou o contrato da plataforma anual.",
+                    "en": "Selvagem Intermed Agenda (2026): live tournament system whose field success led to the annual platform contract."
+                }
+            }
+        ],
+        "cvTitle": {
+            "pt": "Plataforma Atlética Selvagem (svg-sys & Agenda Intermed)",
+            "en": "Atlética Selvagem Platform (svg-sys & Intermed Agenda)"
+        },
+        "cvStack": "Next.js, TypeScript, Drizzle ORM, PostgreSQL (Neon), PGlite, Upstash Redis, Vitest, Playwright",
+        "cvPeriod": {
+            "pt": "Out 2026 - Atual",
+            "en": "Oct 2026 - Present"
+        },
+        "cvLink": "https://aaaselvagem.netlify.app",
+        "cvBullets": [
+            {
+                "id": "selvagem-qa-suites",
+                "lenses": ["qa"],
+                "tags": ["playwright", "vitest", "pglite", "postgresql", "e2e", "integration-testing", "mobile-testing"],
+                "text": {
+                    "pt": "Estruturei 394 arquivos de teste na plataforma PWA sob contrato comercial (svg-sys), combinando integração Vitest sobre PostgreSQL real em memória (PGlite) e testes E2E Playwright em viewports mobile e desktop.",
+                    "en": "Architected 394 test files for a commercially contracted PWA platform (svg-sys), combining Vitest integration tests over real in-memory PostgreSQL (PGlite) with mobile and desktop Playwright E2E suites."
+                }
+            },
+            {
+                "id": "selvagem-qa-guards",
+                "lenses": ["qa"],
+                "tags": ["test-environment", "data-safety", "vitest", "smoke-testing", "production-qa"],
+                "text": {
+                    "pt": "Implementei travas automatizadas impedindo execução de testes contra a base Neon de produção (dados sintéticos RFC 2606 e smoke read-only de deploy), além de 53 suítes Vitest na Agenda Intermed em uso real.",
+                    "en": "Implemented automated safety guards blocking test runs against production Neon databases (RFC 2606 synthetic seeds and read-only deploy smoke checks), plus 53 Vitest suites on the live Intermed tournament app."
+                }
+            },
+            {
+                "id": "selvagem-dev-contract",
+                "lenses": ["dev"],
+                "tags": ["nextjs", "typescript", "drizzle", "postgresql", "pwa", "commercial-contract"],
+                "text": {
+                    "pt": "Projetei e coloquei em produção a Fase 1 de uma plataforma PWA sob contrato comercial de 5 fases (Next.js, TypeScript, Drizzle ORM, Neon PostgreSQL e Netlify) para gestão de contas, associação e carteirinha digital.",
+                    "en": "Designed and deployed Phase 1 of a 5-phase contracted PWA platform (Next.js, TypeScript, Drizzle ORM, Neon PostgreSQL, Netlify) handling user accounts, automated membership tiers, and digital ID cards."
+                }
+            },
+            {
+                "id": "selvagem-dev-intermed",
+                "lenses": ["dev"],
+                "tags": ["nextjs", "redis", "vercel", "vitest", "playwright", "pglite"],
+                "text": {
+                    "pt": "Entreguei antes a Agenda do X Intermed NE 2026 (Next.js, Upstash Redis, painel /admin e exportação CSV) usada em produção pela delegação, sustentando ambas as entregas com 394+53 arquivos de teste (Vitest, PGlite e Playwright).",
+                    "en": "Previously shipped the live X Intermed NE 2026 web app (Next.js, Upstash Redis, /admin standings simulator, CSV export) that originated the contract, backing the ecosystem with 394+53 test files (Vitest, PGlite, Playwright)."
+                }
+            }
+        ]
+    },
+    {
+        "slug": "van-bijoux",
+        "sitePlacement": "featured",
+        "year": "2026",
+        "version": "v1.18.0",
+        "category": {
+            "pt": "Desktop · ERP comercial em produção",
+            "en": "Desktop · Production Commercial ERP"
+        },
+        "title": "VanBijouxSys",
+        "tagline": {
+            "pt": "ERP desktop offline em uso comercial diário: 8 módulos integrados, auto-update via GitHub Releases, contratos IPC com Zod e 76 arquivos de teste.",
+            "en": "Offline-first desktop ERP in daily commercial use: 8 integrated modules, GitHub Releases auto-updates, Zod IPC contracts, and 76 test files."
+        },
+        "summary": {
+            "pt": "Sistema desktop construído para operação diária real de um comércio de bijuterias, unificando produtos e variações, insumos, calculadora de precificação, vendas multicanal, feiras, fluxo de caixa e backups rotativos.",
+            "en": "Desktop ERP built for the daily operations of a real jewelry business, unifying products and variants, raw materials, pricing calculator, multi-channel sales, craft fairs, cashflow, and rotating backups."
+        },
+        "role": {
+            "pt": "Engenheiro de Software Fullstack & Desktop",
+            "en": "Fullstack & Desktop Software Engineer"
+        },
+        "period": {
+            "pt": "Mar - Nov 2026 · Em uso diário (v1.18.0)",
+            "en": "Mar - Nov 2026 · Daily production (v1.18.0)"
+        },
+        "status": {
+            "pt": "Em produção · 325+ commits · Open source",
+            "en": "In production · 325+ commits · Open source"
+        },
+        "visibility": "public",
+        "github": "https://github.com/JulianoMRA/VanBijouxSys",
+        "liveUrl": null,
+        "secondaryLiveUrl": null,
+        "accentColor": "#7B3451",
+        "frameType": "desktop",
+        "coverLight": "/projects/vanbijoux-painel.png",
+        "coverDark": "/projects/vanbijoux-painel.png",
+        "secondaryCover": null,
+        "coverAlt": {
+            "pt": "Dashboard Visão do Mês do ERP desktop VanBijouxSys mostrando faturamento, lucro, margem e vendas por canal",
+            "en": "VanBijouxSys desktop ERP Monthly Dashboard showing revenue, profit, margin, and sales channels"
+        },
+        "metrics": [
+            {
+                "value": "v1.18",
+                "label": {
+                    "pt": "em operação diária real",
+                    "en": "in daily business use"
+                }
+            },
+            {
+                "value": "8",
+                "label": {
+                    "pt": "módulos de negócio",
+                    "en": "business modules"
+                }
+            },
+            {
+                "value": "76",
+                "label": {
+                    "pt": "arquivos de teste",
+                    "en": "test files"
+                }
+            },
+            {
+                "value": "Zod",
+                "label": {
+                    "pt": "contratos IPC tipados",
+                    "en": "typed IPC contracts"
+                }
+            }
+        ],
+        "tags": [
+            "Electron",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "SQLite (better-sqlite3)",
+            "Drizzle ORM",
+            "Zod",
+            "Vitest & Playwright"
+        ],
+        "story": {
+            "overview": {
+                "pt": [
+                    "Projetado para substituir planilhas isoladas de estoque, matérias-primas, precificação e vendas em um comércio real de bijuterias que precisava de operação 100% offline no Windows, instalação simples e zero risco de perda de dados.",
+                    "Evoluído ao longo de mais de 325 commits e 18 releases sob feedback real de operação diária, incorporando contas a receber com pagamentos parciais, gestão de feiras, backup/restauração validados e atualização silenciosa via electron-updater."
+                ],
+                "en": [
+                    "Engineered to replace fragmented inventory, raw-material, pricing, and sales spreadsheets for a real jewelry business needing 100% offline Windows operation, effortless installation, and reliable local data safety.",
+                    "Evolved across 325+ commits and 18 releases driven by daily production feedback, adding partial accounts-receivable tracking, craft-fair operations, validated backup/restore rotation, and seamless auto-updates via electron-updater."
+                ]
+            },
+            "architecture": {
+                "pt": [
+                    "Electron + React + TypeScript + Tailwind com persistência local síncrona via better-sqlite3 e Drizzle ORM, migrações automáticas na inicialização e isolamento estrito do renderer via contextBridge.",
+                    "Empacotamento Windows (NSIS) com electron-builder, entrega contínua de versões via GitHub Releases (electron-updater) e validação centralizada em Zod para todo payload que atravessa a fronteira IPC."
+                ],
+                "en": [
+                    "Electron + React + TypeScript + Tailwind backed by synchronous local persistence via better-sqlite3 and Drizzle ORM, automatic startup migrations, and strict contextBridge process isolation.",
+                    "Windows NSIS installer via electron-builder, automatic version delivery over GitHub Releases (electron-updater), and centralized Zod schemas validating every payload across the IPC boundary."
+                ]
+            },
+            "qaHighlights": {
+                "pt": [
+                    {
+                        "title": "Integridade transacional de precificação e estoque",
+                        "body": "Mais de 62 testes automatizados (76 arquivos de teste no repositório) cobrindo cálculo de preço por insumos e margem, baixa proporcional por variação, estorno transacional em cancelamentos e conciliação de caixa."
+                    },
+                    {
+                        "title": "Pirâmide completa: SQL em memória, UI e Electron real",
+                        "body": "Repositórios e regras de negócio validados contra SQL real em memória no Vitest, componentes testados com Testing Library e jornadas críticas verificadas ponta a ponta com Playwright abrindo o binário Electron."
+                    },
+                    {
+                        "title": "Fronteira IPC blindada e hooks de verificação",
+                        "body": "Contratos Zod impedem estados inválidos entre interface e banco SQLite, acompanhados por verificações automatizadas nos hooks do Git antes de cada commit e release."
+                    },
+                    {
+                        "title": "Smoke visual automatizado pré-empacotamento",
+                        "body": "Script dedicado semeia dados sintéticos em diretório temporário, percorre as telas principais do ERP e falha caso detecte qualquer erro de console ou exceção de renderização."
+                    }
+                ],
+                "en": [
+                    {
+                        "title": "Transactional pricing and inventory integrity",
+                        "body": "Over 62 automated suites (76 test files total) protecting raw-material pricing formulas, proportional variant stock deduction, transactional rollback on cancellations, and partial-payment cashflow reconciliation."
+                    },
+                    {
+                        "title": "Full pyramid: in-memory SQL, UI, and real Electron E2E",
+                        "body": "Domain and repository rules run against real in-memory SQL in Vitest, UI flows use Testing Library, and critical paths execute end-to-end via Playwright launching the compiled Electron binary."
+                    },
+                    {
+                        "title": "Hardened IPC boundary and Git verification hooks",
+                        "body": "Shared Zod contracts block malformed payloads between renderer and SQLite, paired with automated Git hook checks guarding commits and releases."
+                    },
+                    {
+                        "title": "Pre-release automated visual smoke checks",
+                        "body": "A dedicated script seeds synthetic records in an isolated temp folder, traverses all core ERP views, and asserts zero console or runtime page errors before NSIS packaging."
+                    }
+                ]
+            }
+        },
+        "gallery": [
+            {
+                "srcLight": "/projects/vanbijoux-painel.png",
+                "srcDark": "/projects/vanbijoux-painel.png",
+                "caption": {
+                    "pt": "Painel analítico (v1.18.0): faturamento, lucro líquido, margem, alertas de estoque e desempenho por canal.",
+                    "en": "Analytics dashboard (v1.18.0): revenue, net profit, margin, low-stock alerts, and sales channel breakdown."
+                }
+            },
+            {
+                "srcLight": "/projects/vanbijoux-vendas.png",
+                "srcDark": "/projects/vanbijoux-vendas.png",
+                "caption": {
+                    "pt": "Gestão de Vendas: canais (Feira, WhatsApp, Instagram), taxas de pagamento e parcelas a receber.",
+                    "en": "Sales management: channels (Fair, WhatsApp, Instagram), payment fees, and partial receivables."
+                }
+            },
+            {
+                "srcLight": "/projects/vanbijoux-precificacao.png",
+                "srcDark": "/projects/vanbijoux-precificacao.png",
+                "caption": {
+                    "pt": "Calculadora de Precificação: composição por insumo, mão de obra e margem aplicada direto às variações.",
+                    "en": "Pricing calculator: automatic composition from materials, labor, and margin applied directly to variants."
+                }
+            }
+        ],
+        "cvTitle": {
+            "pt": "VanBijouxSys (ERP Desktop Offline em Produção)",
+            "en": "VanBijouxSys (Production Offline Desktop ERP)"
+        },
+        "cvStack": "Electron, React, TypeScript, Tailwind, SQLite (better-sqlite3 + Drizzle), Zod, Vitest, Playwright",
+        "cvPeriod": {
+            "pt": "Mar - Nov 2026",
+            "en": "Mar - Nov 2026"
+        },
+        "cvLink": "https://github.com/JulianoMRA/VanBijouxSys",
+        "cvBullets": [
+            {
+                "id": "vanbijoux-dev-erp",
+                "lenses": ["dev"],
+                "tags": ["electron", "react", "typescript", "sqlite", "drizzle", "erp", "auto-update"],
+                "text": {
+                    "pt": "Desenvolvi e mantenho em uso comercial diário um ERP desktop offline (v1.18.0, 325+ commits) com 8 módulos integrados (produtos/variações, insumos, precificação, vendas, feiras, caixa e backup) e auto-update via GitHub Releases.",
+                    "en": "Built and maintain an offline-first desktop ERP in daily commercial use (v1.18.0, 325+ commits) across 8 modules (variants, raw materials, pricing, sales, fairs, cashflow, backups) with GitHub Releases auto-updates."
+                }
+            },
+            {
+                "id": "vanbijoux-dev-ipc",
+                "lenses": ["dev"],
+                "tags": ["zod", "sqlite", "vitest", "playwright", "security", "ipc"],
+                "text": {
+                    "pt": "Modelei persistência transacional SQLite/Drizzle com fronteira IPC isolada e validada por schemas Zod, apoiada por 76 arquivos de teste automatizados (Vitest e Playwright no Electron).",
+                    "en": "Engineered transactional SQLite/Drizzle persistence behind a sandboxed Zod-validated IPC boundary, backed by 76 automated test files (Vitest and Playwright on Electron)."
+                }
+            },
+            {
+                "id": "vanbijoux-qa-integrity",
+                "lenses": ["qa"],
+                "tags": ["vitest", "playwright", "electron", "sqlite", "integration-testing", "e2e"],
+                "text": {
+                    "pt": "Implementei 76 arquivos de teste (Vitest sobre SQL em memória, Testing Library e Playwright E2E no Electron) validando precificação, baixa proporcional de insumos, estorno transacional de estoque e backup/restauração.",
+                    "en": "Implemented 76 test files (Vitest over in-memory SQL, Testing Library, and Electron Playwright E2E) verifying pricing formulas, proportional raw-material deduction, transactional stock rollbacks, and backup/restore."
+                }
+            },
+            {
+                "id": "vanbijoux-qa-contracts",
+                "lenses": ["qa"],
+                "tags": ["zod", "api-contracts", "git-hooks", "smoke-testing"],
+                "text": {
+                    "pt": "Blindei a fronteira IPC com validação de contratos Zod, verificações nos hooks do Git e smoke visual automatizado pré-release em produção diária real (v1.18.0).",
+                    "en": "Hardened the IPC boundary with Zod contract validation, automated Git hook gates, and pre-release visual smoke checks supporting daily commercial operation (v1.18.0)."
+                }
+            }
+        ]
+    },
+    {
+        "slug": "tally",
+        "sitePlacement": "featured",
+        "year": "2026",
+        "version": "v1.22.0",
+        "category": {
+            "pt": "Desktop · Finanças & Arquitetura Limpa",
+            "en": "Desktop · Finance & Clean Architecture"
+        },
+        "title": "Tally",
+        "tagline": {
+            "pt": "Gestão financeira pessoal desktop em 4 camadas desacopladas, guiada por TDD, 182 execuções E2E Playwright e 94% de mutation score.",
+            "en": "Four-layer personal finance desktop app built with TDD, 182 Playwright E2E runs, and a 94% mutation score."
+        },
+        "summary": {
+            "pt": "Aplicativo Electron em uso real para controle de cartões, ciclo completo de faturas, parcelamentos, assinaturas, orçamento por categoria, projeções e ambiente isolado de simulação.",
+            "en": "Daily-use Electron application managing credit card lifecycles, installments, subscriptions, category budgets, multi-month projections, and an isolated spending simulator."
+        },
+        "role": {
+            "pt": "Criador & Engenheiro de Software",
+            "en": "Creator & Software Engineer"
+        },
+        "period": {
+            "pt": "Mai - Dez 2026 · Em uso real (v1.22+)",
+            "en": "May - Dec 2026 · Active daily use (v1.22+)"
+        },
+        "status": {
+            "pt": "Lançado · 840+ commits · Open source",
+            "en": "Released · 840+ commits · Open source"
+        },
+        "visibility": "public",
+        "github": "https://github.com/JulianoMRA/tally",
+        "liveUrl": null,
+        "secondaryLiveUrl": null,
+        "accentColor": "#1B5E42",
+        "frameType": "desktop",
+        "coverLight": "/projects/tally-visao-light.png",
+        "coverDark": "/projects/tally-visao-dark.png",
+        "secondaryCover": null,
+        "coverAlt": {
+            "pt": "Tela Visão Mensal do aplicativo desktop Tally mostrando sobra projetada, faturas e orçamento por categoria",
+            "en": "Tally desktop app Monthly View screen showing projected balance, credit card statements, and category budgets"
+        },
+        "metrics": [
+            {
+                "value": "840+",
+                "label": {
+                    "pt": "commits em 4 camadas",
+                    "en": "commits across 4 layers"
+                }
+            },
+            {
+                "value": "94%",
+                "label": {
+                    "pt": "mutation score (Stryker)",
+                    "en": "mutation score (Stryker)"
+                }
+            },
+            {
+                "value": "182",
+                "label": {
+                    "pt": "execuções E2E Playwright",
+                    "en": "Playwright E2E runs"
+                }
+            },
+            {
+                "value": "WCAG",
+                "label": {
+                    "pt": "auditoria axe-core ativa",
+                    "en": "active axe-core audits"
+                }
+            }
+        ],
+        "tags": [
+            "Electron",
+            "React",
+            "TypeScript",
+            "SQLite (WASM)",
+            "Recharts",
+            "Zod",
+            "Playwright",
+            "Stryker & axe-core"
+        ],
+        "story": {
+            "overview": {
+                "pt": [
+                    "O Tally resolve a fricção real do controle financeiro com cartões de crédito no Brasil: eliminar planilhas mensais duplicadas onde parcelas (7/12 -> 8/12), compras em Pix/débito, fechamento de faturas e projeções futuras precisavam ser recalculados na mão.",
+                    "Construído ao longo de mais de 840 commits até a v1.22+, o sistema combina um motor determinístico de regras financeiras (orçamentos, assinaturas, simulação sem sujar dados reais e backups automáticos) com verificação automatizada em nível industrial."
+                ],
+                "en": [
+                    "Tally eliminates the friction of spreadsheet-based Brazilian personal finance: tracking credit card statement cycles, rolling installments (7/12 -> 8/12), reconciling Pix/debit against card bills, and projecting multi-month balances automatically.",
+                    "Built across 840+ commits through v1.22+, the application pairs a deterministic financial domain engine (budgets, subscriptions, sandboxed what-if simulations, and automated backups) with industrial-grade automated verification."
+                ]
+            },
+            "architecture": {
+                "pt": [
+                    "Arquitetura estrita em quatro camadas: domínio puro em TypeScript (zero dependências de UI ou banco), persistência SQLite via node-sqlite3-wasm com migrations versionadas, processo principal Electron com validação Zod na fronteira IPC e renderer React + Recharts.",
+                    "Pipeline local automatizado com Husky, lint-staged e commitlint exigindo lint, typecheck, pisos explícitos de cobertura por camada e geração de pranchas visuais em tema claro e escuro antes de cada release."
+                ],
+                "en": [
+                    "Clean four-layer architecture: pure TypeScript domain (zero UI or DB dependencies), versioned SQLite persistence via node-sqlite3-wasm, Electron main process with Zod-validated IPC contracts, and a React + Recharts renderer.",
+                    "Automated local pipeline with Husky, lint-staged, and commitlint enforcing lint, typecheck, explicit per-layer coverage floors, and light/dark visual smoke sheets prior to every release."
+                ]
+            },
+            "qaHighlights": {
+                "pt": [
+                    {
+                        "title": "94% em testes de mutação com Stryker",
+                        "body": "1.044 mutantes avaliados sobre as regras puras de domínio (962 eliminados, 6 de 18 serviços em 100%), comprovando que os testes escritos em TDD detectam desvios reais de cálculo financeiro."
+                    },
+                    {
+                        "title": "129 specs Playwright (182 execuções) no Electron compilado",
+                        "body": "Cada spec inicializa o aplicativo real sobre banco SQLite temporário isolado, validando ciclos de fatura, ausência de overflow em 3 larguras, foco por teclado e retenção de estado."
+                    },
+                    {
+                        "title": "Acessibilidade WCAG AA em telas populadas (axe-core)",
+                        "body": "Varreduras axe-core rodam sobre banco populado com cenários realistas em vez de estados vazios, falhando a build diante de qualquer violação séria ou crítica de contraste ou semântica."
+                    },
+                    {
+                        "title": "Pisos honestos de cobertura por camada",
+                        "body": "Substituição de métricas cosméticas parciais por pisos verificados em todas as camadas do código (80% domínio, 90% persistência, 85% shared, 40% renderer e 55% global)."
+                    }
+                ],
+                "en": [
+                    {
+                        "title": "94% Mutation Score with Stryker",
+                        "body": "1,044 mutants evaluated across pure financial domain logic (962 killed, 6 of 18 domain services at 100%), proving TDD suites catch subtle arithmetic and state regressions."
+                    },
+                    {
+                        "title": "129 Playwright specs (182 runs) against compiled Electron",
+                        "body": "Every spec boots the packaged Electron app against an isolated temp SQLite database, verifying statement lifecycles, zero horizontal overflow across 3 widths, and keyboard focus."
+                    },
+                    {
+                        "title": "WCAG AA accessibility scans on seeded screens (axe-core)",
+                        "body": "Playwright + axe-core audits run against populated financial views rather than empty states, failing the suite on any serious or critical contrast or landmark defect."
+                    },
+                    {
+                        "title": "Honest per-layer coverage thresholds",
+                        "body": "Replaced partial vanity coverage metrics with enforced per-layer floors across the entire codebase (80% domain, 90% persistence, 85% shared, 40% renderer, 55% global)."
+                    }
+                ]
+            }
+        },
+        "gallery": [
+            {
+                "srcLight": "/projects/tally-visao-light.png",
+                "srcDark": "/projects/tally-visao-dark.png",
+                "caption": {
+                    "pt": "Visão mensal (v1.22.0) nos temas Cream e Forest: sobra projetada, vencimentos e orçamento por categoria.",
+                    "en": "Monthly View (v1.22.0) in Cream and Forest themes: projected balance, upcoming bills, and category budgets."
+                }
+            },
+            {
+                "srcLight": "/projects/tally-faturas-light.png",
+                "srcDark": "/projects/tally-faturas-dark.png",
+                "caption": {
+                    "pt": "Gestão de Faturas: ciclo completo (Aberta -> Fechada -> Paga), pagamentos parciais e histórico por cartão.",
+                    "en": "Statements view: full lifecycle (Open -> Closed -> Paid), partial payments, and per-card history."
+                }
+            },
+            {
+                "srcLight": "/projects/tally-simulacao-light.png",
+                "srcDark": "/projects/tally-simulacao-light.png",
+                "caption": {
+                    "pt": "Modo Simulação: ambiente isolado para projetar compras parceladas sem alterar os registros reais.",
+                    "en": "Simulation mode: isolated scratchpad to test installment scenarios without altering real financial data."
+                }
+            }
+        ],
+        "cvTitle": {
+            "pt": "Tally (Gestão Financeira Desktop & Quality Engineering)",
+            "en": "Tally (Desktop Personal Finance & Quality Engineering)"
+        },
+        "cvStack": "Electron, React, TypeScript, SQLite (WASM), Zod, Vitest, Playwright, Stryker, axe-core",
+        "cvPeriod": {
+            "pt": "Mai - Dez 2026",
+            "en": "May - Dec 2026"
+        },
+        "cvLink": "https://github.com/JulianoMRA/tally",
+        "cvBullets": [
+            {
+                "id": "tally-qa-tdd-mutation",
+                "lenses": ["qa"],
+                "tags": ["tdd", "stryker", "mutation-testing", "vitest", "unit-testing", "typescript"],
+                "text": {
+                    "pt": "Desenvolvi o motor de regras financeiras sob TDD estrito (221 arquivos de teste), atingindo 94% de mutation score no Stryker (1.044 mutantes avaliados) e pisos explícitos de cobertura auditados por camada.",
+                    "en": "Developed the financial domain engine under strict TDD (221 test files), achieving a 94% Stryker mutation score across 1,044 mutants and enforcing explicit per-layer coverage thresholds."
+                }
+            },
+            {
+                "id": "tally-qa-e2e-a11y",
+                "lenses": ["qa"],
+                "tags": ["playwright", "e2e", "electron", "axe-core", "wcag", "accessibility", "regression"],
+                "text": {
+                    "pt": "Construí 129 specs Playwright (182 execuções E2E) rodando contra o app Electron compilado em banco SQLite isolado, integrando auditorias automatizadas WCAG AA (axe-core) sobre telas populadas.",
+                    "en": "Built 129 Playwright specs (182 E2E runs) executing against the compiled Electron binary on isolated SQLite instances, integrating automated WCAG AA (axe-core) audits on seeded data screens."
+                }
+            },
+            {
+                "id": "tally-dev-arch",
+                "lenses": ["dev"],
+                "tags": ["electron", "react", "typescript", "sqlite", "clean-architecture", "zod"],
+                "text": {
+                    "pt": "Projetei aplicação desktop em uso diário (v1.22+, 840+ commits) em 4 camadas desacopladas (domínio puro, SQLite WASM com migrations, IPC Electron validado com Zod e React/Recharts) para faturas, parcelas, projeções e simulações.",
+                    "en": "Architected a daily-use desktop application (v1.22+, 840+ commits) across 4 decoupled layers (pure domain, migrated SQLite WASM, Zod-validated Electron IPC, React/Recharts) for card cycles, projections, and simulations."
+                }
+            },
+            {
+                "id": "tally-dev-quality",
+                "lenses": ["dev"],
+                "tags": ["tdd", "playwright", "stryker", "axe-core", "vitest"],
+                "text": {
+                    "pt": "Garanti confiabilidade matemática e visual com TDD, 94% de mutation score (Stryker), 182 execuções E2E no Playwright e auditoria automatizada de acessibilidade WCAG AA (axe-core).",
+                    "en": "Ensured financial accuracy and UI reliability via TDD, 94% Stryker mutation score, 182 Playwright E2E runs, and automated WCAG AA accessibility checks (axe-core)."
+                }
+            }
+        ]
+    },
+    {
+        "slug": "financas-sync",
+        "sitePlacement": "featured",
+        "year": "2026",
+        "version": "Python 3.11+",
+        "category": {
+            "pt": "Python CLI · Open Finance & Automação",
+            "en": "Python CLI · Open Finance & Automation"
+        },
+        "title": "financas-sync",
+        "tagline": {
+            "pt": "CLI open source em Python integrada ao Open Finance (Pluggy) com conciliação contábil de faturas e 231 testes automatizados em pytest.",
+            "en": "Open-source Python CLI integrated with Open Finance (Pluggy) featuring credit-card reconciliation and 231 automated pytest tests."
+        },
+        "summary": {
+            "pt": "Sincronizador financeiro local em Python que coleta contas, cartões, faturas e investimentos via API Pluggy para SQLite, deduz parcelas futuras automaticamente, gera relatórios Rich no terminal e expõe contratos JSON determinísticos.",
+            "en": "Local Python financial engine syncing bank accounts, cards, bills, and investments via Pluggy API into SQLite, inferring future installments, rendering Rich terminal reports, and exposing deterministic JSON outputs."
+        },
+        "role": {
+            "pt": "Criador & Desenvolvedor Python",
+            "en": "Creator & Python Developer"
+        },
+        "period": {
+            "pt": "Nov - Dez 2026",
+            "en": "Nov - Dec 2026"
+        },
+        "status": {
+            "pt": "Em uso diário · Open source (GitHub)",
+            "en": "In daily use · Open source (GitHub)"
+        },
+        "visibility": "public",
+        "github": "https://github.com/JulianoMRA/financas-sync",
+        "liveUrl": null,
+        "secondaryLiveUrl": null,
+        "accentColor": "#3D7A68",
+        "frameType": "terminal",
+        "coverLight": "/projects/financas-painel.png",
+        "coverDark": "/projects/financas-painel.png",
+        "secondaryCover": null,
+        "coverAlt": {
+            "pt": "Saída de terminal Rich do comando financas painel com dados sintéticos de demonstração mostrando saldo livre, agenda e limites por categoria",
+            "en": "Rich CLI output of the financas painel command with synthetic demo data showing free cashflow, upcoming agenda, and category limits"
+        },
+        "metrics": [
+            {
+                "value": "231",
+                "label": {
+                    "pt": "testes automatizados pytest",
+                    "en": "automated pytest tests"
+                }
+            },
+            {
+                "value": "1",
+                "label": {
+                    "pt": "dependência runtime (Rich)",
+                    "en": "runtime dependency (Rich)"
+                }
+            },
+            {
+                "value": "SQLite",
+                "label": {
+                    "pt": "cache local + Pluggy API",
+                    "en": "local store + Pluggy API"
+                }
+            },
+            {
+                "value": "0 PII",
+                "label": {
+                    "pt": "suíte anti-vazamento Git",
+                    "en": "Git privacy guard suite"
+                }
+            }
+        ],
+        "tags": [
+            "Python 3.11+",
+            "pytest",
+            "SQLite",
+            "Open Finance (Pluggy API)",
+            "TOML",
+            "Rich CLI",
+            "JSON Contracts"
+        ],
+        "story": {
+            "overview": {
+                "pt": [
+                    "Criado para eliminar o lançamento manual de despesas: a CLI conecta-se ao Open Finance (API Pluggy) para importar contas, cartões, faturas e investimentos para um banco SQLite local e cruza os fatos bancários com o orçamento declarado em arquivos TOML.",
+                    "Ao publicar o repositório como open source (github.com/JulianoMRA/financas-sync), projetei isolamento total entre motor e dados pessoais, sustentado por 231 testes em pytest, incluindo uma suíte específica de privacidade que varre código e histórico Git."
+                ],
+                "en": [
+                    "Created to eliminate manual expense entry: the CLI connects to Open Finance (Pluggy API) to sync accounts, credit cards, closed bills, and investments into a local SQLite database, reconciling real transactions against TOML budget plans.",
+                    "Published as open source (github.com/JulianoMRA/financas-sync) with strict separation between engine code and personal configuration, backed by 231 pytest tests including an automated privacy suite scanning source files and Git history."
+                ]
+            },
+            "architecture": {
+                "pt": [
+                    "Python 3.11+ enxuto com apenas Rich como dependência externa de execução: cliente HTTP próprio sobre urllib com paginação por cursor e retry automático em 429/5xx, persistência SQLite nativa com migrations e preservação do payload JSON bruto.",
+                    "Comandos de leitura instantâneos offline (painel, faturas, fluxo, projeção, simulação) com modo --json determinístico para integração segura com fluxos de automação e assistentes de IA."
+                ],
+                "en": [
+                    "Lean Python 3.11+ architecture with Rich as the sole runtime dependency: custom urllib HTTP client featuring cursor pagination and 429/5xx retries, plus native SQLite storage with schema migrations and raw JSON auditing.",
+                    "Instant offline read commands (dashboard, bills, cashflow, projection, simulation) offering deterministic --json output for reliable integration with scripts and AI workflows."
+                ]
+            },
+            "qaHighlights": {
+                "pt": [
+                    {
+                        "title": "231 testes em pytest cobrindo anomalias reais de APIs bancárias",
+                        "body": "Testes dedicados para sinais invertidos em estornos, conversão cambial em compras internacionais, dedução automática de parcelas futuras omitidas pelo banco, reconciliação contábil de faturas fechadas e virada de mês."
+                    },
+                    {
+                        "title": "Suíte automatizada de privacidade (zero dados pessoais)",
+                        "body": "Testes verificam continuamente o código-fonte, fixtures e regras de repositório para garantir que nenhum dado financeiro real, CPF, token ou conta pessoal entre na árvore versionada."
+                    },
+                    {
+                        "title": "Invariante contábil: nada é quitado por suposição",
+                        "body": "Obrigações planejadas só mudam para realizadas diante de transação bancária correspondente, impedindo que um único pagamento quite dois itens por colisão de valor."
+                    },
+                    {
+                        "title": "Validador TOML com diagnóstico acumulado",
+                        "body": "Em vez de abortar no primeiro erro de sintaxe ou schema, o validador coleta todas as inconsistências dos arquivos de configuração e aponta arquivo, seção e campo exatos."
+                    }
+                ],
+                "en": [
+                    {
+                        "title": "231 pytest tests covering real banking API edge cases",
+                        "body": "Dedicated coverage for inverted refund signs, FX conversion on international card charges, automatic inference of future installments omitted by banks, closed-bill accounting reconciliation, and month rollovers."
+                    },
+                    {
+                        "title": "Automated privacy test suite (zero personal data leakage)",
+                        "body": "Automated tests continuously inspect source files, fixtures, and ignore rules to guarantee zero real financial records, credentials, or personal identifiers ever enter Git."
+                    },
+                    {
+                        "title": "Accounting invariant: nothing settled by assumption",
+                        "body": "Planned obligations only transition to paid when matched against real bank transactions, preventing a single transfer from silently clearing two scheduled bills."
+                    },
+                    {
+                        "title": "Aggregated TOML configuration validation",
+                        "body": "Rather than failing on the first schema mismatch, the config validator surfaces every configuration error in a single pass with exact file and key context."
+                    }
+                ]
+            }
+        },
+        "gallery": [
+            {
+                "srcLight": "/projects/financas-painel.png",
+                "srcDark": "/projects/financas-painel.png",
+                "caption": {
+                    "pt": "Comando financas painel (dados sintéticos): saldo livre real, agenda de vencimentos e consumo por categoria.",
+                    "en": "financas painel command (synthetic demo dataset): true spendable balance, upcoming bills, and category budgets."
+                }
+            },
+            {
+                "srcLight": "/projects/financas-projecao.png",
+                "srcDark": "/projects/financas-projecao.png",
+                "caption": {
+                    "pt": "Comando financas projecao --meses 4 (dados sintéticos): previsão mensal destacando o ponto crítico de caixa.",
+                    "en": "financas projecao --meses 4 (demo dataset): month-by-month forecast highlighting the tightest cashflow point."
+                }
+            }
+        ],
+        "cvTitle": {
+            "pt": "financas-sync (CLI Open Finance em Python)",
+            "en": "financas-sync (Python Open Finance CLI)"
+        },
+        "cvStack": "Python 3.11+, pytest, SQLite, REST API (Open Finance / Pluggy), TOML, Rich",
+        "cvPeriod": {
+            "pt": "Nov - Dez 2026",
+            "en": "Nov - Dec 2026"
+        },
+        "cvLink": "https://github.com/JulianoMRA/financas-sync",
+        "cvBullets": [
+            {
+                "id": "financas-qa-pytest",
+                "lenses": ["qa"],
+                "tags": ["python", "pytest", "api-testing", "rest", "sqlite", "edge-cases", "financial-testing"],
+                "text": {
+                    "pt": "Construí 231 testes automatizados em pytest validando integração REST com Open Finance (Pluggy), paginação/retry HTTP (429/5xx), conciliação contábil de faturas fechadas, câmbio e dedução de parcelas futuras.",
+                    "en": "Built 231 automated pytest tests validating Open Finance REST integration (Pluggy), HTTP cursor pagination and 429/5xx retries, closed credit-card bill reconciliation, FX charges, and future installment inference."
+                }
+            },
+            {
+                "id": "financas-qa-privacy",
+                "lenses": ["qa"],
+                "tags": ["python", "pytest", "security-testing", "privacy", "data-validation", "git"],
+                "text": {
+                    "pt": "Implementei suíte automatizada de testes de privacidade para garantir zero dados pessoais no código e no histórico Git do repositório público, além de validação acumulada de schemas TOML e saídas JSON determinísticas.",
+                    "en": "Implemented an automated privacy test suite guaranteeing zero personal data across source code and Git history in the public repository, alongside aggregated TOML schema validation and deterministic JSON outputs."
+                }
+            },
+            {
+                "id": "financas-dev-cli",
+                "lenses": ["dev"],
+                "tags": ["python", "sqlite", "rest", "cli", "open-finance", "pytest"],
+                "text": {
+                    "pt": "Desenvolvi CLI open source em Python (apenas Rich como dependência runtime) que sincroniza contas, cartões, faturas e investimentos via API Pluggy para SQLite local, com relatórios em terminal e saída --json.",
+                    "en": "Developed an open-source Python CLI (Rich as sole runtime dependency) syncing accounts, cards, bills, and investments via Pluggy API into local SQLite, with terminal dashboards and deterministic --json contracts."
+                }
+            },
+            {
+                "id": "financas-dev-reconciliation",
+                "lenses": ["dev"],
+                "tags": ["python", "pytest", "accounting", "toml", "git"],
+                "text": {
+                    "pt": "Modelei motor determinístico de dedução de parcelas futuras e conferência de faturas fechadas contra orçamento TOML, coberto por 231 testes em pytest incluindo suíte anti-vazamento de dados pessoais no Git.",
+                    "en": "Engineered a deterministic engine for future installment deduction and closed-bill reconciliation against TOML budgets, backed by 231 pytest tests including a Git privacy guard suite."
+                }
+            }
+        ]
+    },
+    {
+        "slug": "coup-online",
+        "sitePlacement": "secondary",
+        "year": "2026",
+        "version": "Monorepo · Tempo real",
+        "category": {
+            "pt": "Web Multiplayer · WebSockets & CI/CD",
+            "en": "Web Multiplayer · WebSockets & CI/CD"
+        },
+        "title": "Coup Online",
+        "tagline": {
+            "pt": "Jogo multiplayer em tempo real no navegador sem cadastro, em monorepo TypeScript com servidor autoritativo Socket.IO e pipeline GitHub Actions.",
+            "en": "Browser-based real-time multiplayer card game with zero sign-up friction, built as a TypeScript monorepo with an authoritative Socket.IO server and GitHub Actions CI."
+        },
+        "summary": {
+            "pt": "Implementação web completa do jogo Coup com criação instantânea de salas por código/link, estado autoritativo em memória no servidor Express + Socket.IO, tipos compartilhados com Next.js via npm workspaces e CI automatizado.",
+            "en": "Full web implementation of Coup featuring instant room links, authoritative in-memory game state on Express + Socket.IO, shared contracts with Next.js via npm workspaces, and automated GitHub Actions CI."
+        },
+        "role": {
+            "pt": "Desenvolvedor Fullstack",
+            "en": "Fullstack Developer"
+        },
+        "period": {
+            "pt": "Abr 2026 · 205 commits",
+            "en": "Apr 2026 · 205 commits"
+        },
+        "status": {
+            "pt": "No ar · Vercel + Railway · Open source",
+            "en": "Live · Vercel + Railway · Open source"
+        },
+        "visibility": "public",
+        "github": "https://github.com/JulianoMRA/Coup",
+        "liveUrl": "https://coup-rho-ten.vercel.app",
+        "secondaryLiveUrl": null,
+        "accentColor": "#8C5A2B",
+        "frameType": "realtime",
+        "coverLight": null,
+        "coverDark": null,
+        "secondaryCover": null,
+        "coverAlt": {
+            "pt": "Arquitetura em tempo real do Coup Online: monorepo Next.js e Express com Socket.IO e CI no GitHub Actions",
+            "en": "Coup Online real-time architecture: Next.js and Express monorepo with Socket.IO and GitHub Actions CI"
+        },
+        "metrics": [
+            {
+                "value": "WS",
+                "label": {
+                    "pt": "servidor autoritativo Socket.IO",
+                    "en": "authoritative Socket.IO server"
+                }
+            },
+            {
+                "value": "205",
+                "label": {
+                    "pt": "commits em monorepo TS",
+                    "en": "commits in TS monorepo"
+                }
+            },
+            {
+                "value": "CI",
+                "label": {
+                    "pt": "lint, Vitest e secretlint",
+                    "en": "lint, Vitest & secretlint"
+                }
+            }
+        ],
+        "tags": [
+            "TypeScript",
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Express",
+            "Socket.IO",
+            "Vitest",
+            "GitHub Actions"
+        ],
+        "story": {
+            "overview": {
+                "pt": [
+                    "Projetado para partidas rápidas entre amigos direto no navegador, sem barreira de cadastro ou instalação: um jogador cria a sala, compartilha o código ou link e a partida sincroniza turnos, blefes, contestações e bloqueios em tempo real.",
+                    "Construído em 205 commits como um monorepo TypeScript para garantir que eventos WebSocket e estados da partida permanecessem tipados de ponta a ponta entre cliente e servidor."
+                ],
+                "en": [
+                    "Built for zero-friction browser matches with friends without accounts or downloads: one player creates a room, shares the code or URL, and the match synchronizes turns, bluffs, challenges, and blocks in real time.",
+                    "Developed across 205 commits as a TypeScript monorepo so every WebSocket payload and state transition stays strictly typed across client and server."
+                ]
+            },
+            "architecture": {
+                "pt": [
+                    "Monorepo gerenciado com npm workspaces compartilhando contratos e tipos entre o frontend (Next.js, React e Tailwind na Vercel) e o backend (Node.js, Express e Socket.IO na Railway).",
+                    "Servidor autoritativo em memória com máquina de estados determinística que oculta cartas privadas dos oponentes no protocolo de rede, evitando trapaças via inspeção de pacotes no cliente."
+                ],
+                "en": [
+                    "npm workspaces monorepo sharing event schemas and types between the frontend (Next.js, React, Tailwind on Vercel) and backend (Node.js, Express, Socket.IO on Railway).",
+                    "Authoritative in-memory game server running a deterministic state machine that strips hidden opponent cards from network broadcasts, preventing client-side inspection exploits."
+                ]
+            },
+            "qaHighlights": {
+                "pt": [
+                    {
+                        "title": "Testes de máquina de estados de jogo no Vitest",
+                        "body": "Suíte unitária verificando transições complexas de regras do Coup (contestações, bloqueios cruzados, perda de influência, eliminação e reconexão em salas ativas)."
+                    },
+                    {
+                        "title": "Pipeline de CI no GitHub Actions com secretlint",
+                        "body": "Cada push e pull request executa lint, verificação de tipos, testes automatizados no Vitest e varredura de credenciais com secretlint antes do deploy contínuo."
+                    }
+                ],
+                "en": [
+                    {
+                        "title": "Game state-machine verification in Vitest",
+                        "body": "Automated unit suites testing intricate Coup turn transitions (challenges, counter-blocks, influence loss, player elimination, and active-room state consistency)."
+                    },
+                    {
+                        "title": "GitHub Actions CI pipeline with secretlint",
+                        "body": "Every push and pull request runs linting, typechecks, Vitest suites, and secretlint credential scanning prior to continuous deployment on Vercel and Railway."
+                    }
+                ]
+            }
+        },
+        "gallery": [],
+        "cvTitle": {
+            "pt": "Coup Online (Multiplayer em Tempo Real & CI/CD)",
+            "en": "Coup Online (Real-Time Multiplayer & CI/CD)"
+        },
+        "cvStack": "TypeScript, Next.js, React, Express, Socket.IO, Vitest, GitHub Actions, Vercel, Railway",
+        "cvPeriod": {
+            "pt": "Abr 2026",
+            "en": "Apr 2026"
+        },
+        "cvLink": "https://github.com/JulianoMRA/Coup",
+        "cvBullets": [
+            {
+                "id": "coup-dev-monorepo",
+                "lenses": ["dev"],
+                "tags": ["typescript", "nextjs", "express", "socketio", "websockets", "monorepo"],
+                "text": {
+                    "pt": "Desenvolvi jogo multiplayer em tempo real no navegador (205 commits) em monorepo TypeScript (npm workspaces), com servidor autoritativo Express + Socket.IO, frontend Next.js e deploy em Vercel e Railway.",
+                    "en": "Built a browser-based real-time multiplayer game (205 commits) in a TypeScript monorepo (npm workspaces) pairing an authoritative Express + Socket.IO server with a Next.js frontend on Vercel and Railway."
+                }
+            },
+            {
+                "id": "coup-qa-ci",
+                "lenses": ["qa", "dev"],
+                "tags": ["github-actions", "ci-cd", "vitest", "secretlint", "state-machine", "websockets"],
+                "text": {
+                    "pt": "Configurei pipeline de CI no GitHub Actions executando lint, testes unitários da máquina de estados no Vitest e varredura de segredos com secretlint a cada push.",
+                    "en": "Configured a GitHub Actions CI pipeline running linting, Vitest state-machine unit tests, and secretlint credential scans on every push."
+                }
+            }
+        ]
+    },
+    {
+        "slug": "vanessa-izaias",
+        "sitePlacement": "secondary",
+        "year": "2026",
+        "version": "Produção",
+        "category": {
+            "pt": "Web · Performance, SEO & Conversão",
+            "en": "Web · Performance, SEO & Conversion"
+        },
+        "title": {
+            "pt": "Vanessa Izaias: Psicóloga Clínica",
+            "en": "Vanessa Izaias: Clinical Psychologist"
+        },
+        "tagline": {
+            "pt": "Landing page profissional em produção com zero overhead de framework, SEO estruturado (JSON-LD) e rastreamento de conversão do Google Ads.",
+            "en": "Production clinical landing page with zero framework overhead, structured JSON-LD SEO, and Google Ads conversion tracking."
+        },
+        "summary": {
+            "pt": "Site estático sob medida para consultório de psicologia presencial e online, projetado para carregamento instantâneo no mobile, leitura acolhedora e atribuição exata de cliques para o WhatsApp em campanhas pagas.",
+            "en": "Bespoke static website for an in-person and online psychology practice, engineered for instant mobile loads, calm editorial readability, and accurate WhatsApp lead attribution on paid Google Ads campaigns."
+        },
+        "role": {
+            "pt": "Design, Desenvolvimento Web & Analytics",
+            "en": "Design, Web Development & Analytics"
+        },
+        "period": {
+            "pt": "Jul 2026",
+            "en": "Jul 2026"
+        },
+        "status": {
+            "pt": "No ar · Vercel",
+            "en": "Live · Vercel"
+        },
+        "visibility": "public",
+        "github": "https://github.com/JulianoMRA/vanessa-izaias-site",
+        "liveUrl": "https://vanessa-izaias-site.vercel.app/",
+        "secondaryLiveUrl": null,
+        "accentColor": "#50644B",
+        "frameType": "browser",
+        "coverLight": "/projects/vanessa-desktop.png",
+        "coverDark": "/projects/vanessa-desktop.png",
+        "secondaryCover": null,
+        "coverAlt": {
+            "pt": "Landing page da psicóloga Vanessa Izaias com retrato editorial, tipografia serifada e botão de contato pelo WhatsApp",
+            "en": "Landing page for psychologist Vanessa Izaias featuring an editorial portrait, serif typography, and WhatsApp CTA"
+        },
+        "metrics": [
+            {
+                "value": "0 KB",
+                "label": {
+                    "pt": "overhead de framework JS",
+                    "en": "JS framework overhead"
+                }
+            },
+            {
+                "value": "Ads",
+                "label": {
+                    "pt": "conversão WhatsApp ativa",
+                    "en": "WhatsApp conversion tracking"
+                }
+            },
+            {
+                "value": "SEO",
+                "label": {
+                    "pt": "Schema.org JSON-LD",
+                    "en": "Schema.org JSON-LD"
+                }
+            }
+        ],
+        "tags": [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "SEO / JSON-LD",
+            "Google Ads",
+            "Vercel"
+        ],
+        "story": {
+            "overview": {
+                "pt": [
+                    "Entrega real para a prática clínica da psicóloga Vanessa Izaias (CRP 11/24300), desenhada para receber tráfego mobile de campanhas do Google Ads e converter visitas em agendamentos via WhatsApp sem atrito.",
+                    "A decisão deliberada por HTML5, CSS3 e JavaScript puros evitou peso desnecessário de bundle, garantindo renderização imediata em redes móveis e manutenção direta."
+                ],
+                "en": [
+                    "Production client delivery for psychologist Vanessa Izaias (CRP 11/24300), built to convert mobile Google Ads traffic into frictionless WhatsApp appointment inquiries.",
+                    "Choosing pure HTML5, CSS3, and vanilla JavaScript eliminated bundle bloat, delivering immediate mobile rendering and zero-maintenance longevity."
+                ]
+            },
+            "architecture": {
+                "pt": [
+                    "Arquitetura estática responsiva com tipografia Lora + Karla, ativos em WebP dimensionados para Core Web Vitals, metadados OpenGraph e dados estruturados Schema.org (@type: Psychologist) na Vercel."
+                ],
+                "en": [
+                    "Responsive static architecture pairing Lora + Karla typography, WebP assets sized for Core Web Vitals, OpenGraph metadata, and Schema.org (@type: Psychologist) structured data on Vercel."
+                ]
+            },
+            "qaHighlights": {
+                "pt": [
+                    {
+                        "title": "Instrumentação e validação de conversão Google Ads",
+                        "body": "Configuração e verificação ponta a ponta dos eventos de clique nos pontos de contato com WhatsApp para atribuição fiel do retorno das campanhas."
+                    },
+                    {
+                        "title": "Semântica acessível e SEO técnico",
+                        "body": "Hierarquia limpa de cabeçalhos, contraste legível, FAQ interativo acessível por teclado e validação completa de JSON-LD."
+                    }
+                ],
+                "en": [
+                    {
+                        "title": "End-to-end Google Ads conversion instrumentation",
+                        "body": "Configured and verified exact WhatsApp click conversion events across every CTA to ensure reliable campaign attribution."
+                    },
+                    {
+                        "title": "Accessible semantics and technical SEO",
+                        "body": "Clean heading hierarchy, high-contrast editorial palette, keyboard-accessible FAQ, and validated JSON-LD structured metadata."
+                    }
+                ]
+            }
+        },
+        "gallery": [
+            {
+                "srcLight": "/projects/vanessa-desktop.png",
+                "srcDark": "/projects/vanessa-desktop.png",
+                "caption": {
+                    "pt": "Primeira dobra e seção de apresentação clínica em produção.",
+                    "en": "Hero and clinical introduction live in production."
+                }
+            }
+        ],
+        "cvTitle": {
+            "pt": "Vanessa Izaias Site (Landing Page & Google Ads)",
+            "en": "Vanessa Izaias Site (Landing Page & Google Ads)"
+        },
+        "cvStack": "HTML5, CSS3, JavaScript, Schema.org JSON-LD, Google Ads Conversion Tracking, Vercel",
+        "cvPeriod": {
+            "pt": "Jul 2026",
+            "en": "Jul 2026"
+        },
+        "cvLink": "https://vanessa-izaias-site.vercel.app/",
+        "cvBullets": [
+            {
+                "id": "vanessa-dev-landing",
+                "lenses": ["dev"],
+                "tags": ["html", "css", "javascript", "seo", "google-ads", "web-performance"],
+                "text": {
+                    "pt": "Entreguei landing page clínica em produção com HTML/CSS/JS puros (zero overhead de framework), imagens WebP, SEO estruturado (Schema.org JSON-LD) e rastreamento validado de conversão no Google Ads.",
+                    "en": "Shipped a production clinical landing page in pure HTML/CSS/JS (zero framework overhead) featuring WebP assets, Schema.org JSON-LD SEO, and verified Google Ads WhatsApp conversion tracking."
+                }
+            }
+        ]
+    },
+    {
+        "slug": "portfolio",
+        "sitePlacement": "secondary",
+        "year": "2026",
+        "version": "v2.1 · Vault",
+        "category": {
+            "pt": "Web & Tooling · Vault + Gerador de CV",
+            "en": "Web & Tooling · Vault + Resume Engine"
+        },
+        "title": {
+            "pt": "Este Portfólio & Vault Profissional",
+            "en": "This Portfolio & Professional Vault"
+        },
+        "tagline": {
+            "pt": "Site React 19 alimentado por um Vault JSON validado em Zod, com CLI gerador de currículos ATS em PDF via Playwright e suíte Vitest + E2E + axe-core.",
+            "en": "React 19 portfolio powered by a Zod-validated JSON Vault, paired with a Playwright ATS PDF resume CLI and a full Vitest + E2E + axe-core suite."
+        },
+        "summary": {
+            "pt": "Mais do que uma vitrine estática, este repositório funciona como fonte única da verdade dos meus dados profissionais: alimenta a aplicação web bilíngue, gera currículos PDF de 1 página sob medida e expõe CLI JSON para automações externas.",
+            "en": "Beyond a static showcase, this repository acts as a single source of truth for my career data: driving the bilingual React app, compiling tailored 1-page ATS PDF resumes, and exposing a JSON CLI for external tooling."
+        },
+        "role": {
+            "pt": "Arquitetura, Design & Engenharia",
+            "en": "Architecture, Design & Engineering"
+        },
+        "period": {
+            "pt": "Dez 2026",
+            "en": "Dec 2026"
+        },
+        "status": {
+            "pt": "Em produção · Open source",
+            "en": "In production · Open source"
+        },
+        "visibility": "public",
+        "github": "https://github.com/JulianoMRA/portfolio",
+        "liveUrl": "https://portfolio-one-lake-ao6gfuy4lv.vercel.app",
+        "secondaryLiveUrl": null,
+        "accentColor": "#1B5E42",
+        "frameType": "colophon",
+        "coverLight": null,
+        "coverDark": null,
+        "secondaryCover": null,
+        "coverAlt": {
+            "pt": "Arquitetura do portfólio e Vault Profissional de Juliano Alencar",
+            "en": "Architecture of Juliano Alencar's portfolio and Professional Vault"
+        },
+        "metrics": [
+            {
+                "value": "Zod",
+                "label": {
+                    "pt": "Vault JSON fonte única",
+                    "en": "single-source JSON Vault"
+                }
+            },
+            {
+                "value": "PDF 1p",
+                "label": {
+                    "pt": "CLI Playwright ATS-safe",
+                    "en": "ATS-safe Playwright CLI"
+                }
+            },
+            {
+                "value": "WCAG",
+                "label": {
+                    "pt": "Vitest + E2E + axe-core",
+                    "en": "Vitest + E2E + axe-core"
+                }
+            }
+        ],
+        "tags": [
+            "React 19",
+            "Vite 7",
+            "Zod",
+            "React Router",
+            "Motion",
+            "Playwright PDF & E2E",
+            "Vitest",
+            "axe-core"
+        ],
+        "story": {
+            "overview": {
+                "pt": [
+                    "Projetei este repositório para resolver dois problemas de uma só vez: apresentar meus sistemas de software com profundidade editorial e eliminar a divergência manual entre site, currículos em PT/EN e candidaturas técnicas.",
+                    "A pasta vault/ concentra fatos, métricas, projetos, certificações e bullets etiquetados em JSON validado por Zod, servindo simultaneamente os componentes React e o motor CLI que compila currículos PDF de 1 página."
+                ],
+                "en": [
+                    "I architected this repository to solve two problems at once: presenting my software engineering work with editorial clarity while eliminating drift across my website, PT/EN resumes, and tailored job applications.",
+                    "The vault/ directory stores verified facts, metrics, projects, credentials, and tagged bullets in Zod-validated JSON, feeding both the React SPA and a CLI engine that renders 1-page ATS PDF resumes."
+                ]
+            },
+            "architecture": {
+                "pt": [
+                    "React 19 + Vite 7 + React Router v7 + Motion, design tokens semânticos Light/Dark com transição circular via View Transitions API e rewrites SPA na Vercel.",
+                    "CLI Node (scripts/cv-cli.mjs) com subcomandos export-context e render que validam specs contra o Vault via Zod e geram PDFs A4 via Playwright Chromium verificando paginação exata de 1 página."
+                ],
+                "en": [
+                    "React 19 + Vite 7 + React Router v7 + Motion, semantic Light/Dark design tokens with circular View Transitions switching, and Vercel SPA rewrites.",
+                    "Node CLI (scripts/cv-cli.mjs) exposing export-context and render commands that validate tailoring specs against the Zod Vault and render exact 1-page A4 PDFs via Playwright Chromium."
+                ]
+            },
+            "qaHighlights": {
+                "pt": [
+                    {
+                        "title": "Validação estrutural e guardas editoriais em Vitest + Zod",
+                        "body": "Testes automatizados garantem paridade recursiva PT/EN, integridade de todos os IDs do Vault, regras de confidencialidade profissional e conformidade editorial dos textos."
+                    },
+                    {
+                        "title": "E2E multi-viewport e auditoria WCAG AA (axe-core)",
+                        "body": "Playwright valida navegação de estudos de caso, persistência de tema e idioma, ausência de overflow em desktop/mobile e zero violações WCAG AA no claro e no escuro."
+                    }
+                ],
+                "en": [
+                    {
+                        "title": "Structural and editorial invariants via Vitest + Zod",
+                        "body": "Automated suites enforce recursive PT/EN parity, Vault referential integrity, confidentiality rules, and editorial style compliance across every string."
+                    },
+                    {
+                        "title": "Multi-viewport E2E and WCAG AA audits (axe-core)",
+                        "body": "Playwright verifies case-study routing, theme/language persistence, zero horizontal overflow on desktop and mobile, and zero WCAG AA violations in both light and dark modes."
+                    }
+                ]
+            }
+        },
+        "gallery": [],
+        "cvTitle": {
+            "pt": "Vault Profissional & Gerador de Currículos ATS",
+            "en": "Professional Vault & ATS Resume Engine"
+        },
+        "cvStack": "React 19, Vite 7, Node.js, Zod, Playwright, Vitest, axe-core",
+        "cvPeriod": {
+            "pt": "Dez 2026",
+            "en": "Dec 2026"
+        },
+        "cvLink": "https://github.com/JulianoMRA/portfolio",
+        "cvBullets": [
+            {
+                "id": "portfolio-dev-vault",
+                "lenses": ["dev", "qa"],
+                "tags": ["react", "nodejs", "zod", "playwright", "vitest", "axe-core", "wcag", "cli"],
+                "text": {
+                    "pt": "Estruturei portfólio React 19 e CLI Node sobre um Vault JSON validado por Zod, gerando PDFs ATS de 1 página via Playwright e verificando toda a aplicação com Vitest, E2E e auditoria WCAG AA (axe-core).",
+                    "en": "Engineered a React 19 portfolio and Node CLI over a Zod-validated JSON Vault, rendering 1-page ATS PDFs via Playwright and verifying the web app with Vitest, E2E, and WCAG AA (axe-core) audits."
+                }
+            }
+        ]
+    },
+    {
+        "slug": "ig-following-cleaner",
+        "sitePlacement": "vault-only",
+        "year": "2026",
+        "version": "MV3 · WXT",
+        "category": {
+            "pt": "Browser Extension · Manifest V3",
+            "en": "Browser Extension · Manifest V3"
+        },
+        "title": "ig-following-cleaner",
+        "tagline": {
+            "pt": "Extensão Chrome e Edge (Manifest V3) construída com WXT, React, TypeScript e testes automatizados em Vitest.",
+            "en": "Chrome and Edge browser extension (Manifest V3) built with WXT, React, TypeScript, and automated Vitest suites."
+        },
+        "summary": {
+            "pt": "Extensão de navegador Manifest V3 desenvolvida em TypeScript e React sobre o framework WXT para organização e filtragem assistida de perfis seguidos, com lógica isolada testada em Vitest.",
+            "en": "Manifest V3 browser extension built in TypeScript and React on the WXT framework for assisted organization and filtering of followed accounts, backed by isolated Vitest unit tests."
+        },
+        "role": {
+            "pt": "Desenvolvedor TypeScript",
+            "en": "TypeScript Developer"
+        },
+        "period": {
+            "pt": "Nov 2026",
+            "en": "Nov 2026"
+        },
+        "status": {
+            "pt": "Concluído",
+            "en": "Completed"
+        },
+        "visibility": "private",
+        "github": null,
+        "liveUrl": null,
+        "secondaryLiveUrl": null,
+        "accentColor": "#3B5998",
+        "frameType": "colophon",
+        "coverLight": null,
+        "coverDark": null,
+        "secondaryCover": null,
+        "coverAlt": {
+            "pt": "Extensão de navegador Manifest V3 ig-following-cleaner",
+            "en": "Manifest V3 browser extension ig-following-cleaner"
+        },
+        "metrics": [
+            {
+                "value": "MV3",
+                "label": {
+                    "pt": "Chrome & Edge extension",
+                    "en": "Chrome & Edge extension"
+                }
+            },
+            {
+                "value": "WXT",
+                "label": {
+                    "pt": "React + TypeScript",
+                    "en": "React + TypeScript"
+                }
+            },
+            {
+                "value": "Vitest",
+                "label": {
+                    "pt": "regras testadas",
+                    "en": "unit-tested logic"
+                }
+            }
+        ],
+        "tags": ["WXT", "Manifest V3", "React", "TypeScript", "Vitest", "Chrome Extension"],
+        "story": {
+            "overview": {
+                "pt": [
+                    "Extensão Chrome/Edge em Manifest V3 criada com WXT, React e TypeScript para inspeção e curadoria local de listas de contas seguidas."
+                ],
+                "en": [
+                    "Chrome/Edge Manifest V3 extension built with WXT, React, and TypeScript for local inspection and curation of following lists."
+                ]
+            },
+            "architecture": {
+                "pt": [
+                    "Separação entre content scripts, background service worker MV3 e interface React tipada em TypeScript."
+                ],
+                "en": [
+                    "Clean separation across content scripts, MV3 background service worker, and typed React UI."
+                ]
+            },
+            "qaHighlights": {
+                "pt": [
+                    {
+                        "title": "Testes unitários em Vitest",
+                        "body": "Cobertura de filtros, cadência segura de ações e serialização de estado local da extensão."
+                    }
+                ],
+                "en": [
+                    {
+                        "title": "Vitest unit tests",
+                        "body": "Unit coverage for filtering logic, safe rate pacing, and local extension state serialization."
+                    }
+                ]
+            }
+        },
+        "gallery": [],
+        "cvTitle": {
+            "pt": "ig-following-cleaner (Extensão Chrome/Edge MV3)",
+            "en": "ig-following-cleaner (Chrome/Edge MV3 Extension)"
+        },
+        "cvStack": "TypeScript, React, WXT, Manifest V3, Vitest",
+        "cvPeriod": {
+            "pt": "Nov 2026",
+            "en": "Nov 2026"
+        },
+        "cvLink": null,
+        "cvBullets": [
+            {
+                "id": "igcleaner-dev-mv3",
+                "lenses": ["dev", "qa"],
+                "tags": ["typescript", "react", "wxt", "chrome-extension", "manifest-v3", "vitest", "dom"],
+                "text": {
+                    "pt": "Desenvolvi extensão de navegador Chrome/Edge (Manifest V3) com WXT, React e TypeScript, isolando regras de filtragem e manipulação de estado para verificação unitária automatizada com Vitest.",
+                    "en": "Developed a Chrome/Edge browser extension (Manifest V3) using WXT, React, and TypeScript, isolating filtering and state logic for automated unit verification with Vitest."
+                }
+            }
+        ]
+    }
+]

@@ -1,0 +1,260 @@
+[
+    {
+        "id": "lsbd",
+        "category": "professional",
+        "current": true,
+        "organization": {
+            "pt": "LSBD (Laboratório de Sistemas e Bancos de Dados, UFC)",
+            "en": "LSBD (Systems and Databases Laboratory, UFC)"
+        },
+        "client": "Lenovo",
+        "project": {
+            "pt": "Projeto LDE (Lenovo Diagnostics Evolution)",
+            "en": "Project LDE (Lenovo Diagnostics Evolution)"
+        },
+        "role": {
+            "pt": "Analista de Testes / Estagiário de QA",
+            "en": "QA / Test Analyst Intern"
+        },
+        "startDate": "2026-05",
+        "endDate": null,
+        "period": {
+            "pt": "Mai 2026 - Atual",
+            "en": "May 2026 - Present"
+        },
+        "location": {
+            "pt": "Fortaleza, CE · Presencial (20h/sem)",
+            "en": "Fortaleza, Brazil · On-site (20h/wk)"
+        },
+        "confidentiality": {
+            "strict": true,
+            "note": "Proibido expor código, dado interno, ferramenta proprietária interna, siglas fora de LDE ou bugs específicos do projeto Lenovo.",
+            "forbiddenTerms": [
+                "LDAR",
+                "LDSC",
+                "LTAD",
+                "Artifactory",
+                "FileZilla",
+                "playbook"
+            ]
+        },
+        "summary": {
+            "dev": {
+                "pt": "Atuação em garantia de qualidade de software industrial de diagnóstico de hardware no Projeto LDE (Lenovo Diagnostics Evolution), colaborando diretamente com desenvolvedores em ambiente 100% em inglês.",
+                "en": "Quality assurance on industrial hardware diagnostic software in Project LDE (Lenovo Diagnostics Evolution), collaborating directly with developers in an English-only documentation workflow."
+            },
+            "qa": {
+                "pt": "Garantia de qualidade em software industrial de diagnóstico de hardware no Projeto LDE (Lenovo Diagnostics Evolution), cobrindo modelagem de testes, regressão em hardware real e documentação 100% em inglês.",
+                "en": "Quality assurance on industrial hardware diagnostic software in Project LDE (Lenovo Diagnostics Evolution), covering test design, real-hardware regression cycles, and 100% English technical documentation."
+            }
+        },
+        "bullets": [
+            {
+                "id": "lsbd-test-cases",
+                "lenses": ["qa", "dev"],
+                "siteDefault": true,
+                "tags": ["test-cases", "test-plans", "functional-testing", "regression", "confluence", "jira"],
+                "text": {
+                    "pt": "Crio e mantenho planos e casos de teste funcionais e de regressão no Confluence e Jira com passos autocontidos e granularidade de um comportamento por caso.",
+                    "en": "Create and maintain functional and regression test plans and test cases in Confluence and Jira with self-contained steps and single-behavior granularity."
+                }
+            },
+            {
+                "id": "lsbd-hardware-exploratory",
+                "lenses": ["qa", "dev"],
+                "siteDefault": true,
+                "tags": ["exploratory-testing", "regression", "hardware-qa", "diagnostic-software"],
+                "text": {
+                    "pt": "Executo ciclos de regressão e testes exploratórios em hardware real ao longo de múltiplas builds de software de diagnóstico, validando aderência às especificações técnicas.",
+                    "en": "Execute regression cycles and structured exploratory testing on real hardware across multiple diagnostic software builds, verifying compliance with technical specifications."
+                }
+            },
+            {
+                "id": "lsbd-bug-triage",
+                "lenses": ["qa", "dev"],
+                "siteDefault": true,
+                "tags": ["bug-tracking", "defect-triage", "jira", "traceability", "task-validation"],
+                "text": {
+                    "pt": "Valido tasks e correções, reproduzo falhas e reporto defeitos no Jira junto ao time de desenvolvimento, mantendo rastreabilidade ponta a ponta com os requisitos.",
+                    "en": "Validate tasks and fixes, reproduce failure scenarios, and report defects in Jira alongside developers, preserving end-to-end traceability to requirements."
+                }
+            },
+            {
+                "id": "lsbd-peer-review",
+                "lenses": ["qa", "dev"],
+                "siteDefault": true,
+                "tags": ["peer-review", "scrum", "kanban", "agile", "english"],
+                "text": {
+                    "pt": "Reviso por pares os casos de teste de um time de 5 pessoas em sprints Scrum/Kanban, mantendo toda a documentação técnica em inglês.",
+                    "en": "Peer-review test cases across a 5-person team running Scrum/Kanban sprints, maintaining all technical documentation in English."
+                }
+            }
+        ],
+        "tags": [
+            "Projeto LDE",
+            "Jira",
+            "Confluence",
+            "Scrum / Kanban",
+            "Hardware QA",
+            "Regression",
+            "Peer Review",
+            "English"
+        ]
+    },
+    {
+        "id": "pet",
+        "category": "leadership",
+        "current": false,
+        "organization": {
+            "pt": "PET Computação UFC",
+            "en": "PET Computing UFC"
+        },
+        "client": null,
+        "project": null,
+        "role": {
+            "pt": "Bolsista · Coordenação de Processos e Extensão",
+            "en": "Fellow · Process & Outreach Coordination"
+        },
+        "startDate": "2025-07",
+        "endDate": "2026-05",
+        "period": {
+            "pt": "Jul 2025 - Mai 2026",
+            "en": "Jul 2025 - May 2026"
+        },
+        "location": {
+            "pt": "Fortaleza, CE · Híbrido",
+            "en": "Fortaleza, Brazil · Hybrid"
+        },
+        "confidentiality": {
+            "strict": false,
+            "note": null,
+            "forbiddenTerms": []
+        },
+        "summary": {
+            "dev": {
+                "pt": "Programa de Educação Tutorial em Ciência da Computação, unindo ensino, extensão, organização de competições de programação e liderança de processos seletivos.",
+                "en": "Tutorial Education Program in Computer Science combining teaching, outreach, competitive programming organization, and selection process leadership."
+            },
+            "qa": {
+                "pt": "Programa de Educação Tutorial em Ciência da Computação, com liderança na definição de editais, rubricas objetivas de avaliação e eventos acadêmicos de grande porte.",
+                "en": "Tutorial Education Program in Computer Science leading guideline design, objective evaluation rubrics, and large-scale academic operations."
+            }
+        },
+        "bullets": [
+            {
+                "id": "pet-ps2026",
+                "lenses": ["dev", "qa"],
+                "siteDefault": true,
+                "tags": ["leadership", "process-quality", "evaluation"],
+                "text": {
+                    "pt": "Coordenei o Processo Seletivo 2026, liderando um comitê de 10 membros na elaboração de cronograma, edital, rubricas e critérios objetivos de avaliação.",
+                    "en": "Coordinated the 2026 Selection Process, leading a 10-member committee on schedule, public guidelines, and objective evaluation rubrics."
+                }
+            },
+            {
+                "id": "pet-include",
+                "lenses": ["dev", "qa"],
+                "siteDefault": true,
+                "tags": ["leadership", "onboarding", "operations"],
+                "text": {
+                    "pt": "Coordenei o INCLUDE 2026, recepção e acolhimento de 60 a 70 calouros de Ciência da Computação, conduzindo programação, comunicação e logística.",
+                    "en": "Coordinated INCLUDE 2026, onboarding 60 to 70 incoming Computer Science freshmen across programming, outreach, and logistics."
+                }
+            },
+            {
+                "id": "pet-oci-sac",
+                "lenses": ["dev", "qa"],
+                "siteDefault": true,
+                "tags": ["algorithms", "events", "collaboration"],
+                "text": {
+                    "pt": "Co-organizei a Olimpíada Cearense de Informática (736 participantes, 20 escolas), incluindo elaboração de problemas, e a Semana Acadêmica da Computação (cerca de 200 participantes).",
+                    "en": "Co-organized the Ceará Informatics Olympiad (736 participants, 20 schools), including authoring programming problems, and the Computing Academic Week (~200 participants)."
+                }
+            },
+            {
+                "id": "pet-cv-compact",
+                "lenses": ["dev", "qa"],
+                "siteDefault": false,
+                "tags": ["leadership", "compact"],
+                "text": {
+                    "pt": "Coordenei o Processo Seletivo 2026 (comitê de 10 membros) e o INCLUDE 2026 (60 a 70 calouros); co-organizei a Olimpíada Cearense de Informática (736 participantes, 20 escolas) e a Semana Acadêmica (~200 participantes).",
+                    "en": "Coordinated the 2026 Selection Process (10-member committee) and INCLUDE 2026 (60-70 freshmen); co-organized the Ceará Informatics Olympiad (736 participants, 20 schools) and Computing Academic Week (~200 participants)."
+                }
+            }
+        ],
+        "tags": ["Leadership", "Evaluation Rubrics", "Algorithms", "Event Ops"]
+    },
+    {
+        "id": "ceos",
+        "category": "leadership",
+        "current": false,
+        "organization": {
+            "pt": "Ceos Jr. (Empresa Júnior da Computação UFC)",
+            "en": "Ceos Jr. (UFC Computing Junior Enterprise)"
+        },
+        "client": null,
+        "project": null,
+        "role": {
+            "pt": "Assessor Comercial",
+            "en": "Commercial Advisor"
+        },
+        "startDate": "2024-05",
+        "endDate": "2025-05",
+        "period": {
+            "pt": "Mai 2024 - Mai 2025",
+            "en": "May 2024 - May 2025"
+        },
+        "location": {
+            "pt": "Fortaleza, CE · Híbrido",
+            "en": "Fortaleza, Brazil · Hybrid"
+        },
+        "confidentiality": {
+            "strict": false,
+            "note": null,
+            "forbiddenTerms": []
+        },
+        "summary": {
+            "dev": {
+                "pt": "Atuação na interface entre clientes, levantamento de requisitos de negócio e equipes de desenvolvimento na venda consultiva de projetos de software.",
+                "en": "Operated at the intersection of clients, business requirements discovery, and development teams in consultative software sales."
+            },
+            "qa": {
+                "pt": "Ponte entre clientes, expectativas de negócio e equipes técnicas, estruturando escopos claros de software e acompanhamento ágil.",
+                "en": "Bridged clients, business goals, and engineering teams by structuring clear software scopes and agile delivery tracking."
+            }
+        },
+        "bullets": [
+            {
+                "id": "ceos-contracts",
+                "lenses": ["dev", "qa"],
+                "siteDefault": true,
+                "tags": ["discovery", "stakeholders", "software-contracts"],
+                "text": {
+                    "pt": "Conduzi prospecção ativa, diagnóstico técnico-comercial, elaboração de propostas e negociação, fechando 2 contratos de desenvolvimento de software.",
+                    "en": "Led active prospecting, discovery, proposal scoping, and negotiation, closing 2 software development contracts."
+                }
+            },
+            {
+                "id": "ceos-agile",
+                "lenses": ["dev", "qa"],
+                "siteDefault": true,
+                "tags": ["scrum", "kanban", "dashboards"],
+                "text": {
+                    "pt": "Estruturei indicadores mensais de desempenho comercial e alinhei demandas com os times de engenharia usando Scrum e Kanban.",
+                    "en": "Built monthly commercial performance dashboards and aligned cross-team workflows with engineering using Scrum and Kanban."
+                }
+            },
+            {
+                "id": "ceos-cv-compact",
+                "lenses": ["dev", "qa"],
+                "siteDefault": false,
+                "tags": ["stakeholders", "scrum", "kanban", "compact"],
+                "text": {
+                    "pt": "Conduzi prospecção ativa, levantamento de escopo e negociação comercial com fechamento de 2 contratos de desenvolvimento de software, operando com Scrum e Kanban junto aos times técnicos.",
+                    "en": "Led active prospecting, scope discovery, and commercial negotiation closing 2 software development contracts, operating with Scrum and Kanban alongside engineering teams."
+                }
+            }
+        ],
+        "tags": ["Scrum / Kanban", "Requirements Discovery", "Stakeholders", "Software Sales"]
+    }
+]

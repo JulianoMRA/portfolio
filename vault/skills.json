@@ -1,0 +1,273 @@
+{
+    "pillars": {
+        "dev": [
+            {
+                "id": "product-engineering",
+                "icon": "layers",
+                "title": {
+                    "pt": "Engenharia Fullstack & Desktop",
+                    "en": "Fullstack & Desktop Engineering"
+                },
+                "description": {
+                    "pt": "Aplicações web, PWAs e sistemas desktop offline-first em produção diária, projetados com fronteiras estritas de tipo, UX editorial e entrega contínua.",
+                    "en": "Web apps, PWAs, and offline-first desktop systems in daily production, built with strict type boundaries, editorial UX, and continuous delivery."
+                },
+                "items": {
+                    "pt": [
+                        "Next.js · React 19 · TypeScript",
+                        "Electron · Offline-First & Auto-Update",
+                        "Node.js · Express · Socket.IO",
+                        "Python CLIs & Integrações REST"
+                    ],
+                    "en": [
+                        "Next.js · React 19 · TypeScript",
+                        "Electron · Offline-First & Auto-Update",
+                        "Node.js · Express · Socket.IO",
+                        "Python CLIs & REST Integrations"
+                    ]
+                }
+            },
+            {
+                "id": "data-architecture",
+                "icon": "compass",
+                "title": {
+                    "pt": "Modelagem de Dados & Arquitetura",
+                    "en": "Data Modeling & Architecture"
+                },
+                "description": {
+                    "pt": "Domínio desacoplado de infraestrutura, migrações versionadas, integridade transacional em fluxos financeiros/estoque e contratos validados nas bordas.",
+                    "en": "Domain logic decoupled from infrastructure, versioned migrations, transactional integrity for financial and inventory flows, and validated boundary schemas."
+                },
+                "items": {
+                    "pt": [
+                        "PostgreSQL (Neon) · SQLite · Redis",
+                        "Drizzle ORM · PGlite · Migrations",
+                        "Contratos IPC & API com Zod",
+                        "GitHub Actions · Vercel · Netlify · Railway"
+                    ],
+                    "en": [
+                        "PostgreSQL (Neon) · SQLite · Redis",
+                        "Drizzle ORM · PGlite · Migrations",
+                        "Zod-Validated IPC & API Contracts",
+                        "GitHub Actions · Vercel · Netlify · Railway"
+                    ]
+                }
+            },
+            {
+                "id": "quality-discipline",
+                "icon": "shield",
+                "title": {
+                    "pt": "Qualidade Verificada & ISTQB CTFL",
+                    "en": "Verified Quality & ISTQB CTFL"
+                },
+                "description": {
+                    "pt": "Vivência industrial em QA no LSBD/UFC (Projeto LDE, Lenovo) e certificação ISTQB CTFL aplicadas ao código: TDD, pirâmide real sem mocks frágeis, mutação e acessibilidade.",
+                    "en": "Industrial QA practice at LSBD/UFC (Project LDE, Lenovo) and ISTQB CTFL certification applied directly to software: TDD, real DB/E2E suites, mutation testing, and WCAG audits."
+                },
+                "items": {
+                    "pt": [
+                        "Playwright E2E (Web & Electron)",
+                        "Vitest · pytest · TDD",
+                        "Stryker Mutation · axe-core WCAG AA",
+                        "ISTQB CTFL · Jira & Confluence (EN)"
+                    ],
+                    "en": [
+                        "Playwright E2E (Web & Electron)",
+                        "Vitest · pytest · TDD",
+                        "Stryker Mutation · axe-core WCAG AA",
+                        "ISTQB CTFL · Jira & Confluence (EN)"
+                    ]
+                }
+            }
+        ]
+    },
+    "toolbox": {
+        "dev": [
+            {
+                "id": "frontend-desktop",
+                "group": {
+                    "pt": "Web, Desktop & Tempo Real",
+                    "en": "Web, Desktop & Real-Time"
+                },
+                "items": [
+                    "TypeScript",
+                    "JavaScript",
+                    "React",
+                    "Next.js",
+                    "Electron",
+                    "Node.js",
+                    "Express",
+                    "Socket.IO",
+                    "Tailwind CSS"
+                ]
+            },
+            {
+                "id": "backend-data",
+                "group": {
+                    "pt": "Backend, Python & Dados",
+                    "en": "Backend, Python & Data"
+                },
+                "items": [
+                    "Python",
+                    "SQL",
+                    "PostgreSQL (Neon)",
+                    "SQLite",
+                    "Drizzle ORM",
+                    "Upstash Redis",
+                    "Zod",
+                    "REST / Open Finance",
+                    "Java"
+                ]
+            },
+            {
+                "id": "quality-delivery",
+                "group": {
+                    "pt": "Qualidade, Testes & CI/CD",
+                    "en": "Quality, Testing & CI/CD"
+                },
+                "items": [
+                    "Playwright",
+                    "Vitest",
+                    "pytest",
+                    "Stryker",
+                    "axe-core (WCAG)",
+                    "Testing Library",
+                    "GitHub Actions",
+                    "Jira & Confluence",
+                    "Docker"
+                ]
+            }
+        ],
+        "qa": [
+            {
+                "id": "qa-automation",
+                "group": {
+                    "pt": "Automação & Qualidade",
+                    "en": "Test Automation & QA"
+                },
+                "items": [
+                    "Playwright (Web & Electron)",
+                    "Vitest",
+                    "pytest",
+                    "Stryker (Mutation Testing)",
+                    "axe-core (WCAG AA)",
+                    "Testing Library",
+                    "TDD",
+                    "PGlite (In-Memory DB Testing)"
+                ]
+            },
+            {
+                "id": "qa-methods-tools",
+                "group": {
+                    "pt": "Processos, Gestão & CI/CD",
+                    "en": "QA Process, Tools & CI/CD"
+                },
+                "items": [
+                    "ISTQB CTFL v4.0",
+                    "Planos e Casos de Teste",
+                    "Testes Exploratórios e de Regressão",
+                    "Hardware Diagnostics QA",
+                    "Jira",
+                    "Confluence",
+                    "GitHub Actions",
+                    "Git / Husky",
+                    "Scrum / Kanban"
+                ]
+            },
+            {
+                "id": "qa-languages-stack",
+                "group": {
+                    "pt": "Linguagens & Engenharia",
+                    "en": "Languages & Engineering"
+                },
+                "items": [
+                    "TypeScript",
+                    "JavaScript",
+                    "Python",
+                    "SQL",
+                    "Java",
+                    "React",
+                    "Next.js",
+                    "Electron",
+                    "Node.js",
+                    "PostgreSQL",
+                    "SQLite",
+                    "Zod",
+                    "REST APIs"
+                ]
+            }
+        ]
+    },
+    "cvSkillRows": {
+        "qa": [
+            {
+                "id": "qa-testing",
+                "label": {
+                    "pt": "QA & Automação de Testes",
+                    "en": "QA & Test Automation"
+                },
+                "items": {
+                    "pt": "Playwright (E2E Web e Electron), Vitest, pytest, Stryker (Testes de Mutação), axe-core (Acessibilidade WCAG AA), Testing Library, TDD, Planos e Casos de Teste, Testes Funcionais, de Regressão, Exploratórios e em Hardware Real",
+                    "en": "Playwright (Web & Electron E2E), Vitest, pytest, Stryker (Mutation Testing), axe-core (WCAG AA Accessibility), Testing Library, TDD, Test Plans & Test Cases, Functional, Regression, Exploratory & Real-Hardware Testing"
+                }
+            },
+            {
+                "id": "qa-tools-ci",
+                "label": {
+                    "pt": "Ferramentas, CI/CD & Métodos",
+                    "en": "Tools, CI/CD & Process"
+                },
+                "items": {
+                    "pt": "Jira, Confluence, Git, GitHub Actions, Docker, Husky / commitlint, secretlint, PGlite (testes de integração SQL), Revisão por Pares (Peer Review), Scrum e Kanban",
+                    "en": "Jira, Confluence, Git, GitHub Actions, Docker, Husky / commitlint, secretlint, PGlite (SQL integration testing), Peer Review, Scrum & Kanban"
+                }
+            },
+            {
+                "id": "qa-dev-stack",
+                "label": {
+                    "pt": "Linguagens & Desenvolvimento",
+                    "en": "Languages & Software Stack"
+                },
+                "items": {
+                    "pt": "TypeScript, Python, JavaScript, SQL, Java · React, Next.js, Electron, Node.js, Express, Drizzle ORM, Zod, PostgreSQL, SQLite, REST APIs",
+                    "en": "TypeScript, Python, JavaScript, SQL, Java · React, Next.js, Electron, Node.js, Express, Drizzle ORM, Zod, PostgreSQL, SQLite, REST APIs"
+                }
+            }
+        ],
+        "dev": [
+            {
+                "id": "dev-languages-web",
+                "label": {
+                    "pt": "Linguagens, Web & Desktop",
+                    "en": "Languages, Web & Desktop"
+                },
+                "items": {
+                    "pt": "TypeScript, JavaScript, Python, SQL, Java · Next.js (App Router / PWA), React 19, Electron, Node.js, Express, Socket.IO, Tailwind CSS, HTML5, CSS3",
+                    "en": "TypeScript, JavaScript, Python, SQL, Java · Next.js (App Router / PWA), React 19, Electron, Node.js, Express, Socket.IO, Tailwind CSS, HTML5, CSS3"
+                }
+            },
+            {
+                "id": "dev-data-infra",
+                "label": {
+                    "pt": "Dados, Arquitetura & Cloud",
+                    "en": "Data, Architecture & Cloud"
+                },
+                "items": {
+                    "pt": "PostgreSQL (Neon), SQLite (better-sqlite3 / WASM), Upstash Redis, Drizzle ORM, PGlite, Zod, REST / Open Finance, Monorepo (npm workspaces), Docker, GitHub Actions, Vercel, Netlify, Railway",
+                    "en": "PostgreSQL (Neon), SQLite (better-sqlite3 / WASM), Upstash Redis, Drizzle ORM, PGlite, Zod, REST / Open Finance, Monorepo (npm workspaces), Docker, GitHub Actions, Vercel, Netlify, Railway"
+                }
+            },
+            {
+                "id": "dev-quality",
+                "label": {
+                    "pt": "Testes, Qualidade & Gestão",
+                    "en": "Testing, Quality & Process"
+                },
+                "items": {
+                    "pt": "ISTQB CTFL, TDD, Playwright (E2E Web & Electron), Vitest, pytest, Stryker (Mutation Testing), axe-core (WCAG AA), Testing Library, Jira, Confluence, Scrum e Kanban",
+                    "en": "ISTQB CTFL, TDD, Playwright (Web & Electron E2E), Vitest, pytest, Stryker (Mutation Testing), axe-core (WCAG AA), Testing Library, Jira, Confluence, Scrum & Kanban"
+                }
+            }
+        ]
+    }
+}

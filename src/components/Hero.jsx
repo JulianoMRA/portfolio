@@ -13,8 +13,9 @@ import './Hero.css'
 const DECK_PROJECTS = FEATURED_PROJECTS.slice(0, 3)
 
 const Hero = () => {
-    const { t, pick } = useLanguage()
+    const { language, t, pick } = useLanguage()
     const { theme } = useTheme()
+    const devCvHref = CONTACT.cvFiles?.dev?.[language] || CONTACT.cvPath
     const [activeIdx, setActiveIdx] = useState(0)
     const [paused, setPaused] = useState(false)
 
@@ -74,7 +75,7 @@ const Hero = () => {
                         <a href="#contact" className="btn btn--secondary">
                             <span>{t('hero.ctaContact')}</span>
                         </a>
-                        <a href={CONTACT.cvPath} download className="btn btn--ghost">
+                        <a href={devCvHref} download className="btn btn--ghost">
                             <FileText size={16} />
                             <span>{t('hero.ctaCv')}</span>
                         </a>
@@ -121,7 +122,7 @@ const Hero = () => {
                     <Link
                         to={`/projetos/${current.slug}`}
                         className="hero-deck__card"
-                        aria-label={`${pick(current.title)} — ${t('hero.deckOpen')}`}
+                        aria-label={`${pick(current.title)}: ${t('hero.deckOpen')}`}
                     >
                         <div className="hero-deck__stage">
                             <AnimatePresence initial={false}>

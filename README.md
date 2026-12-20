@@ -1,25 +1,33 @@
-# Portfólio — Juliano Alencar
+# Portfolio & Vault Profissional: Juliano Alencar
 
-Vitrine profissional em desenvolvimento na branch `feat/redesign-v2` — posicionada em **QA & Engenharia de Qualidade** com projetos de engenharia de software e páginas dedicadas de estudo de caso.
+Repositorio fonte unica das minhas informacoes profissionais (`vault/`), combinando:
 
-Links: [LinkedIn](https://www.linkedin.com/in/julianomra) · [GitHub](https://github.com/JulianoMRA).
+1. **Portfolio de Engenharia de Software** em React 19, Vite 7, React Router v7 e Motion (bilingue PT/EN, temas Light e Dark via View Transitions API e rotas dedicadas `/projetos/:slug`).
+2. **Vault Profissional (`vault/`)** em JSON validado por Zod (`vault/schema.mjs`), armazenando fatos verificados, metricas, certificacoes (`ISTQB CTFL ID 26-CTFL-16566-BR`), restricoes de confidencialidade e bullets atomicos etiquetados por lente (`dev` e `qa`) e idioma (`pt` e `en`).
+3. **Motor CLI de Curriculos ATS em PDF (`scripts/cv-cli.mjs`)** via HTML/CSS de impressao + Playwright Chromium, com guarda automatica de **1 pagina A4 exata** e interface JSON pronta para integracao externa (ex.: `buscador-de-vagas`).
 
-## Stack & Arquitetura
+## Comandos principais
 
-- **React 19 + Vite 7 + React Router v7** — Home enxuta + páginas de Case Study em `/projetos/:slug` (com rewrite SPA em `vercel.json`).
-- **Motion** — Animações coreografadas com respeito automático a `prefers-reduced-motion` (`MotionConfig reducedMotion="user"`).
-- **Editorial de Precisão (CSS puro + Design Tokens)** — Temas **Light (Editorial Paper)** e **Dark (Studio Charcoal)** medidos para contraste WCAG AA/AAA, com transição circular via View Transitions API.
-- **i18n PT/EN** — Tradução ao vivo e verificada por testes automatizados de paridade.
-- **QA Real no próprio site** — Testes de unidade/componentes com **Vitest + Testing Library** e E2E + auditoria WCAG com **Playwright + axe-core**.
+```bash
+npm run dev          # Servidor local Vite
+npm run lint         # ESLint
+npm run test:run     # Vitest (Vault Zod, gerador de CV, paridade PT/EN e UI)
+npm run build        # Build de producao
+npm run test:e2e     # Playwright E2E + auditoria WCAG AA (axe-core)
+npm run verify       # lint + test:run + build
+```
 
-## Scripts
+## Gerador de Curriculos (`scripts/cv-cli.mjs`)
 
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | Dev server com HMR (`http://localhost:5173`) |
-| `npm run build` | Build de produção em `dist/` |
-| `npm run preview` | Pré-visualiza o build local |
-| `npm run lint` | ESLint sobre `src/` |
-| `npm run test:run` | Testes Vitest (paridade i18n, temas e navegação) |
-| `npm run test:e2e` | Playwright E2E + varredura WCAG AA (`axe-core`) |
-| `npm run verify` | Executa `lint` + `test:run` + `build` |
+```bash
+# Compilar os 4 PDFs publicos em public/ (dev-pt, dev-en, qa-pt, qa-en)
+npm run cv:base
+
+# Exportar contexto estruturado do Vault (para skills ou buscador-de-vagas)
+node scripts/cv-cli.mjs export-context --lens qa --lang pt
+
+# Renderizar um curriculo sob medida a partir de um spec JSON validado
+node scripts/cv-cli.mjs render --spec caminho/spec.json --out caminho/CV.pdf --private --json
+```
+
+Para injetar telefone apenas em curriculos privados (`--private`), copie `.env.example` para `.env.local` e preencha `CV_PHONE`.

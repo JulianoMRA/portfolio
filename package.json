@@ -13,6 +13,8 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:e2e": "playwright test",
+    "cv:base": "node scripts/cv-cli.mjs build-base",
+    "cv:context": "node scripts/cv-cli.mjs export-context",
     "verify": "npm run lint && npm run test:run && npm run build"
   },
   "devDependencies": {
@@ -31,7 +33,8 @@
     "jsdom": "^29.1.1",
     "prettier": "^3.8.1",
     "vite": "^7.2.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "zod": "^4.3.6"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

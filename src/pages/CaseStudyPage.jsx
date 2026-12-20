@@ -160,6 +160,15 @@ const CaseStudyPage = () => {
                     </div>
                 </Reveal>
 
+                <Reveal className="case-section case-section--narrow">
+                    <h2 className="case-section__title display-serif">{t('caseStudy.architecture')}</h2>
+                    <ul className="arch-list">
+                        {pick(project.story.architecture).map((item, idx) => (
+                            <li key={idx}>{item}</li>
+                        ))}
+                    </ul>
+                </Reveal>
+
                 <Reveal className="case-section">
                     <div className="case-section__head">
                         <ShieldCheck size={20} className="case-section__icon" />
@@ -175,15 +184,6 @@ const CaseStudyPage = () => {
                             </div>
                         ))}
                     </div>
-                </Reveal>
-
-                <Reveal className="case-section case-section--narrow">
-                    <h2 className="case-section__title display-serif">{t('caseStudy.architecture')}</h2>
-                    <ul className="arch-list">
-                        {pick(project.story.architecture).map((item, idx) => (
-                            <li key={idx}>{item}</li>
-                        ))}
-                    </ul>
                 </Reveal>
 
                 {project.gallery.length > 0 && (

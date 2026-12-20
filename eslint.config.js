@@ -61,6 +61,7 @@ export default [
                 vi: 'readonly',
                 beforeEach: 'readonly',
                 afterEach: 'readonly',
+                process: 'readonly',
             },
         },
     },

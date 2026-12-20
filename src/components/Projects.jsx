@@ -46,7 +46,7 @@ const Projects = () => {
                                     <Link
                                         to={`/projetos/${project.slug}`}
                                         className="more-card__media"
-                                        aria-label={`${pick(project.title)} — ${t('work.readCase')}`}
+                                        aria-label={`${pick(project.title)}: ${t('work.readCase')}`}
                                     >
                                         <DeviceFrame project={project} compact />
                                     </Link>
@@ -103,7 +103,7 @@ const FeaturedProjectRow = ({ project, reversed, t, pick }) => (
             <Link
                 to={`/projetos/${project.slug}`}
                 className="showcase__visual-link"
-                aria-label={`${pick(project.title)} — ${t('work.readCase')}`}
+                aria-label={`${pick(project.title)}: ${t('work.readCase')}`}
             >
                 <ParallaxStage offset={22}>
                     <DeviceFrame project={project} />
