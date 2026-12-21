@@ -1,6 +1,6 @@
 import { useTheme } from '../contexts/ThemeContext'
 import { useLanguage } from '../contexts/LanguageContext'
-import { CheckCircle2, Cpu, Globe, Layers, Radio, ShieldCheck } from 'lucide-react'
+import { CheckCircle2, Globe, Layers, ShieldCheck } from 'lucide-react'
 import './DeviceFrame.css'
 
 const DeviceFrame = ({ project, compact = false }) => {
@@ -39,42 +39,6 @@ const DeviceFrame = ({ project, compact = false }) => {
                         <div className="specimen__check">
                             <ShieldCheck size={15} />
                             <span>axe-core · WCAG AA Light & Dark</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        )
-    }
-
-    if (project.frameType === 'realtime') {
-        return (
-            <div className={`device-stage device-stage--colophon ${compact ? 'is-compact' : ''}`}>
-                <div className="specimen">
-                    <div className="specimen__top">
-                        <span className="specimen__label">Real-Time Multiplayer</span>
-                        <span className="specimen__badge tnum">WebSocket · Monorepo</span>
-                    </div>
-
-                    <div className="specimen__type">
-                        <span className="specimen__glyph">WS</span>
-                        <div className="specimen__fonts">
-                            <strong>Next.js + Socket.IO</strong>
-                            <span>coup-rho-ten.vercel.app · Express</span>
-                        </div>
-                    </div>
-
-                    <div className="specimen__checks">
-                        <div className="specimen__check">
-                            <Radio size={15} />
-                            <span>Authoritative state machine in memory</span>
-                        </div>
-                        <div className="specimen__check">
-                            <Cpu size={15} />
-                            <span>npm workspaces · shared TypeScript types</span>
-                        </div>
-                        <div className="specimen__check">
-                            <ShieldCheck size={15} />
-                            <span>GitHub Actions CI · Vitest + secretlint</span>
                         </div>
                     </div>
                 </div>

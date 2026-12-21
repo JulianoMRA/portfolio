@@ -28,7 +28,7 @@ describe('Portfolio application', () => {
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Software em produção/i)
         expect(screen.getAllByText('VanBijouxSys').length).toBeGreaterThan(0)
         expect(screen.getAllByText('Tally').length).toBeGreaterThan(0)
-        expect(screen.getAllByText('Coup Online').length).toBeGreaterThan(0)
+        expect(screen.queryByText('Coup Online')).not.toBeInTheDocument()
         expect(screen.queryByText('ig-following-cleaner')).not.toBeInTheDocument()
         expect(screen.getByText(/LSBD \(Laboratório de Sistemas/i)).toBeInTheDocument()
         expect(screen.getByText(/26-CTFL-16566-BR/i)).toBeInTheDocument()
@@ -63,11 +63,11 @@ describe('Portfolio application', () => {
         expect(localStorage.getItem('theme')).toBe('dark')
     })
 
-    it('renders dedicated Case Study routes including Coup Online and Tally', () => {
-        renderApp(['/projetos/coup-online'])
-        expect(screen.getByRole('heading', { level: 1, name: 'Coup Online' })).toBeInTheDocument()
+    it('renders dedicated Case Study routes including Tally', () => {
+        renderApp(['/projetos/tally'])
+        expect(screen.getByRole('heading', { level: 1, name: 'Tally' })).toBeInTheDocument()
         expect(
-            screen.getByText(/Pipeline de CI no GitHub Actions com secretlint/i)
+            screen.getByText(/94% em testes de mutação com Stryker/i)
         ).toBeInTheDocument()
     })
 

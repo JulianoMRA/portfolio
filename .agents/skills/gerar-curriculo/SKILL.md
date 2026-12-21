@@ -13,7 +13,7 @@ Compila um curriculo em PDF de **1 pagina A4** (1 coluna linear ATS-safe) calibr
 ## Regras inegociaveis
 
 1. **Zero invencao de fatos:** todo bullet de experiencia e de projeto deve ser referenciado pelo seu `id` existente em `vault/experiences.json` e `vault/projects.json`. Nunca invente ferramentas, numeros ou atribuicoes fora do Vault.
-2. **Confidencialidade estrita do LSBD (Lenovo):** nunca inclua codigo, dados internos, bugs especificos, ferramentas proprietarias internas nem termos bloqueados (`LDAR`, `LDSC`, `LTAD`, `Artifactory`, `FileZilla`, `playbook`).
+2. **Confidencialidade estrita do LSBD (Lenovo):** nunca inclua codigo, dados internos, bugs especificos, ferramentas proprietarias internas nem termos bloqueados (`LTAD`, `Artifactory`, `FileZilla`, `playbook`).
 3. **Estilo editorial:** frases diretas, zero travessao longo, zero en-dash e zero emojis no `headline` e no `summary` customizados.
 4. **Privacidade:** salve candidaturas sempre fora do repositorio publico, em `C:/Users/julia/Documents/Carreira/Candidaturas/AAAA-MM-DD-empresa-cargo/`.
 
@@ -23,7 +23,7 @@ Compila um curriculo em PDF de **1 pagina A4** (1 coluna linear ATS-safe) calibr
    Rode `node scripts/cv-cli.mjs export-context --lens qa --lang pt` (troque `--lang en` para vagas em ingles ou `--lens dev` para vagas de desenvolvimento).
 2. **Analisar a vaga:**
    - Identifique idioma da vaga (`pt` ou `en`), lente (`qa` por padrao para QA/Testes/SDET, ou `dev` para Engenharia de Software), stack pedida e palavras-chave ATS.
-   - Escolha os **3 projetos** do Vault mais aderentes aos requisitos (ex.: incluir `financas-sync` quando pedir Python/pytest/API; `van-bijoux` quando pedir ERP/Desktop/Zod; `coup-online` quando enfatizar GitHub Actions CI/WebSockets; mantendo `tally` e `selvagem` como pilares fortes).
+   - Escolha os **3 projetos** do Vault mais aderentes aos requisitos (ex.: incluir `financas-sync` quando pedir Python/pytest/API; `van-bijoux` quando pedir ERP/Desktop/Zod; mantendo `tally` e `selvagem` como pilares fortes).
    - Redija um `headline` e um `summary` curto (2 a 3 linhas, ate 420 caracteres) alinhando o vocabulario real do Juliano (ex.: `ISTQB CTFL`, `LSBD / Projeto LDE`, `Playwright`, `Vitest`, `pytest`) aos termos da vaga.
 3. **Gravar arquivos da candidatura:**
    Crie a pasta `C:/Users/julia/Documents/Carreira/Candidaturas/AAAA-MM-DD-<empresa>-<cargo>/` contendo:

@@ -35,7 +35,8 @@ describe('i18n parity & data integrity', () => {
     it('provides both PT and EN copy across all site-visible projects and unique slugs', () => {
         const slugs = PROJECTS.map((p) => p.slug)
         expect(new Set(slugs).size).toBe(slugs.length)
-        expect(slugs).toContain('coup-online')
+        expect(slugs).toContain('financas-sync')
+        expect(slugs).not.toContain('coup-online')
         expect(slugs).not.toContain('ig-following-cleaner')
 
         PROJECTS.forEach((project) => {

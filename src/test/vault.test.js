@@ -14,7 +14,7 @@ const vault = { profile, credentials, experiences, projects, skills }
 describe('Professional Vault (JSON + Zod invariants)', () => {
     it('validates the entire Vault against Zod schema, editorial rules, and Lenovo confidentiality', () => {
         const parsed = VaultSchema.parse(vault)
-        expect(parsed.projects.length).toBe(8)
+        expect(parsed.projects.length).toBe(7)
         expect(parsed.credentials.find((c) => c.id === 'istqb-ctfl')?.certified).toBe(true)
         expect(parsed.credentials.find((c) => c.id === 'istqb-ctfl')?.certificateId).toBe(
             '26-CTFL-16566-BR'
