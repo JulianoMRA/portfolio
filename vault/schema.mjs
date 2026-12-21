@@ -1,8 +1,6 @@
 import { z } from 'zod'
 
 export const FORBIDDEN_LENOVO_TERMS = [
-    'LDAR',
-    'LDSC',
     'LTAD',
     'Artifactory',
     'FileZilla',

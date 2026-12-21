@@ -26,7 +26,8 @@ describe('Professional Vault (JSON + Zod invariants)', () => {
 
     it('rejects forbidden Lenovo terms, em-dashes, and emojis in tailoring specs', () => {
         expect(findEditorialViolations('Texto com travessao — longo', 'test')).toHaveLength(1)
-        expect(findEditorialViolations('Atuacao no projeto LDAR interno', 'test')).toHaveLength(1)
+        expect(findEditorialViolations('Atuacao no projeto LTAD interno', 'test')).toHaveLength(1)
+        expect(findEditorialViolations('Projetos LDAR, LDSC e LDE', 'test')).toHaveLength(0)
 
         expect(() =>
             validateSpecAgainstVault(
@@ -34,7 +35,7 @@ describe('Professional Vault (JSON + Zod invariants)', () => {
                     id: 'invalid-spec',
                     lens: 'qa',
                     lang: 'pt',
-                    summary: 'Experiencia no projeto LDSC com Artifactory.',
+                    summary: 'Experiencia no projeto LTAD com Artifactory.',
                     experiences: [{ id: 'lsbd', bulletIds: ['lsbd-test-cases'] }],
                     projects: [
                         { slug: 'tally', bulletIds: ['tally-qa-tdd-mutation'] },

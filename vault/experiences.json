@@ -28,10 +28,8 @@
         },
         "confidentiality": {
             "strict": true,
-            "note": "Proibido expor código, dado interno, ferramenta proprietária interna, siglas fora de LDE ou bugs específicos do projeto Lenovo.",
+            "note": "Proibido expor código, dado interno, ferramenta proprietária interna ou bugs específicos do projeto Lenovo. Siglas públicas de produto (LDE, LDAR, LDSC) são permitidas.",
             "forbiddenTerms": [
-                "LDAR",
-                "LDSC",
                 "LTAD",
                 "Artifactory",
                 "FileZilla",
