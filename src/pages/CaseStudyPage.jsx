@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Moon, ShieldCheck, Sun, X } from 'lucide-react'
+import { Moon, Sun, X } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useTheme } from '../contexts/ThemeContext'
 import { getProjectBySlug, PROJECTS } from '../data/projects'
@@ -39,8 +39,7 @@ const CaseStudyPage = () => {
                     <h1 className="section-title">{t('caseStudy.notFoundTitle')}</h1>
                     <p className="section-lead">{t('caseStudy.notFoundLead')}</p>
                     <Link to="/#work" className="btn btn--primary">
-                        <ArrowLeft size={16} />
-                        <span>{t('caseStudy.notFoundCta')}</span>
+                        {t('caseStudy.notFoundCta')}
                     </Link>
                 </div>
             </section>
@@ -49,35 +48,31 @@ const CaseStudyPage = () => {
 
     const currentIdx = PROJECTS.findIndex((p) => p.slug === project.slug)
     const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length]
-    const hasDualGallery = project.gallery.some((item) => item.srcDark && item.srcDark !== item.srcLight)
+    const hasDualGallery = project.gallery.some(
+        (item) => item.srcDark && item.srcDark !== item.srcLight
+    )
 
     return (
         <motion.article
             className="case-page"
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.36, ease: EASE_EDITORIAL }}
         >
             <header className="case-hero">
                 <div className="container">
-                    <Link to="/#work" className="case-back">
-                        <ArrowLeft size={15} />
-                        <span>{t('caseStudy.back')}</span>
+                    <Link to="/#work" className="case-back text-link">
+                        {t('caseStudy.back')}
                     </Link>
 
-                    <div className="case-hero__meta">
-                        <span className="eyebrow">{pick(project.category)}</span>
-                        <span className="chip chip--mono">{project.version}</span>
-                        {project.visibility === 'private' && (
-                            <span className="chip">
-                                <Lock size={11} />
-                                {t('work.privateRepo')}
-                            </span>
-                        )}
-                    </div>
+                    <p className="case-hero__meta">
+                        <span>{pick(project.category)}</span>
+                        <span className="tnum">{project.version}</span>
+                        {project.visibility === 'private' && <span>{t('work.privateRepo')}</span>}
+                    </p>
 
-                    <h1 className="case-hero__title display-serif">{pick(project.title)}</h1>
+                    <h1 className="case-hero__title ts-title">{pick(project.title)}</h1>
                     <p className="case-hero__tagline">{pick(project.tagline)}</p>
 
                     <div className="case-hero__links">
@@ -88,8 +83,7 @@ const CaseStudyPage = () => {
                                 rel="noopener noreferrer"
                                 className="btn btn--primary"
                             >
-                                <span>{t('caseStudy.visitLive')}</span>
-                                <ArrowUpRight size={16} />
+                                {t('caseStudy.visitLive')}
                             </a>
                         )}
                         {project.github && (
@@ -99,8 +93,7 @@ const CaseStudyPage = () => {
                                 rel="noopener noreferrer"
                                 className={`btn ${project.liveUrl ? 'btn--secondary' : 'btn--primary'}`}
                             >
-                                <span>{t('caseStudy.viewGithub')}</span>
-                                <ArrowUpRight size={16} />
+                                {t('caseStudy.viewGithub')}
                             </a>
                         )}
                     </div>
@@ -129,10 +122,7 @@ const CaseStudyPage = () => {
                     </dl>
 
                     {project.visibility === 'private' && (
-                        <div className="case-notice">
-                            <Lock size={15} />
-                            <p>{t('caseStudy.privateNotice')}</p>
-                        </div>
+                        <p className="case-notice">{t('caseStudy.privateNotice')}</p>
                     )}
                 </div>
             </header>
@@ -152,7 +142,7 @@ const CaseStudyPage = () => {
 
             <div className="container case-body">
                 <Reveal className="case-section case-section--narrow">
-                    <h2 className="case-section__title display-serif">{t('caseStudy.overview')}</h2>
+                    <h2 className="case-section__title">{t('caseStudy.overview')}</h2>
                     <div className="case-prose">
                         {pick(project.story.overview).map((p, idx) => (
                             <p key={idx}>{p}</p>
@@ -161,7 +151,7 @@ const CaseStudyPage = () => {
                 </Reveal>
 
                 <Reveal className="case-section case-section--narrow">
-                    <h2 className="case-section__title display-serif">{t('caseStudy.architecture')}</h2>
+                    <h2 className="case-section__title">{t('caseStudy.architecture')}</h2>
                     <ul className="arch-list">
                         {pick(project.story.architecture).map((item, idx) => (
                             <li key={idx}>{item}</li>
@@ -170,17 +160,13 @@ const CaseStudyPage = () => {
                 </Reveal>
 
                 <Reveal className="case-section">
-                    <div className="case-section__head">
-                        <ShieldCheck size={20} className="case-section__icon" />
-                        <h2 className="case-section__title display-serif">{t('caseStudy.qaStrategy')}</h2>
-                    </div>
+                    <h2 className="case-section__title">{t('caseStudy.qaStrategy')}</h2>
 
-                    <div className="qa-grid">
+                    <div className="qa-ledger">
                         {pick(project.story.qaHighlights).map((item, idx) => (
-                            <div key={idx} className="qa-card">
-                                <span className="qa-card__idx tnum">0{idx + 1}</span>
-                                <h3 className="qa-card__title">{item.title}</h3>
-                                <p className="qa-card__body">{item.body}</p>
+                            <div key={idx} className="qa-row">
+                                <h3 className="qa-row__title">{item.title}</h3>
+                                <p className="qa-row__body">{item.body}</p>
                             </div>
                         ))}
                     </div>
@@ -189,16 +175,22 @@ const CaseStudyPage = () => {
                 {project.gallery.length > 0 && (
                     <Reveal className="case-section">
                         <div className="case-gallery__head">
-                            <h2 className="case-section__title display-serif">{t('caseStudy.gallery')}</h2>
+                            <h2 className="case-section__title">{t('caseStudy.gallery')}</h2>
                             {hasDualGallery && (
                                 <button
                                     type="button"
                                     className="btn btn--secondary case-gallery__toggle"
                                     onClick={() =>
-                                        setGalleryThemeOverride((prev) => ((prev ?? theme) === 'dark' ? 'light' : 'dark'))
+                                        setGalleryThemeOverride((prev) =>
+                                            (prev ?? theme) === 'dark' ? 'light' : 'dark'
+                                        )
                                     }
                                 >
-                                    {galleryTheme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+                                    {galleryTheme === 'dark' ? (
+                                        <Sun size={15} />
+                                    ) : (
+                                        <Moon size={15} />
+                                    )}
                                     <span>{t('caseStudy.galleryDarkHint')}</span>
                                 </button>
                             )}
@@ -207,7 +199,9 @@ const CaseStudyPage = () => {
                         <div className="case-gallery">
                             {project.gallery.map((item, idx) => {
                                 const src =
-                                    galleryTheme === 'dark' && item.srcDark ? item.srcDark : item.srcLight
+                                    galleryTheme === 'dark' && item.srcDark
+                                        ? item.srcDark
+                                        : item.srcLight
                                 const caption = pick(item.caption)
                                 return (
                                     <figure key={idx} className="gallery-shot">
@@ -228,12 +222,9 @@ const CaseStudyPage = () => {
                 )}
 
                 <Reveal className="case-next">
-                    <span className="eyebrow">{t('caseStudy.nextProject')}</span>
+                    <span className="case-next__label">{t('caseStudy.nextProject')}</span>
                     <Link to={`/projetos/${nextProject.slug}`} className="case-next__link">
-                        <span className="case-next__title display-serif">{pick(nextProject.title)}</span>
-                        <span className="case-next__arrow">
-                            <ArrowRight size={24} />
-                        </span>
+                        <span className="case-next__title">{pick(nextProject.title)}</span>
                     </Link>
                     <p className="case-next__tagline">{pick(nextProject.tagline)}</p>
                 </Reveal>
@@ -253,10 +244,10 @@ const CaseStudyPage = () => {
                     >
                         <motion.div
                             className="lightbox__content"
-                            initial={{ scale: 0.95, opacity: 0 }}
+                            initial={{ scale: 0.96, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.96, opacity: 0 }}
-                            transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+                            exit={{ scale: 0.97, opacity: 0 }}
+                            transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
                             onClick={(e) => e.stopPropagation()}
                         >
                             <button

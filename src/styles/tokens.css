@@ -1,103 +1,97 @@
 /* ==========================================================================
-   Design Tokens — Editorial de Precisão
-   Light (Editorial Paper) & Dark (Studio Charcoal)
+   Design Tokens - Taste Skill 2.6 (Pinboard / Index Direction)
+   Light (Gallery Paper) & Dark (Studio Slate)
    Measured for WCAG AA/AAA text contrast across all surfaces.
    ========================================================================== */
 
 :root {
-  /* Surfaces — Light (default) */
-  --bg: #f7f4ee;
-  --bg-elev: #fcfbf8;
-  --bg-subtle: #efeae0;
-  --bg-stage: #e7e1d4;
-  --bg-glass: rgba(247, 244, 238, 0.78);
-  --bg-inverse: #141715;
+  /* Surfaces - Light (default) */
+  --bg: #f6f5f1;
+  --bg-elev: #ffffff;
+  --bg-subtle: #eceae3;
+  --bg-stage: #e5e2d9;
+  --bg-glass: rgba(246, 245, 241, 0.9);
+  --bg-inverse: #141513;
 
   /* Ink */
-  --ink: #141715;
-  --ink-2: #383e3a;
-  --ink-3: #5d645f;
-  --ink-4: #868b85;
-  --ink-inverse: #f7f4ee;
+  --ink: #141513;
+  --ink-2: #3b3e3a;
+  --ink-3: #595d57;
+  --ink-4: #767a73;
+  --ink-inverse: #f6f5f1;
 
   /* Rules & Borders */
-  --line: rgba(20, 23, 21, 0.1);
-  --line-soft: rgba(20, 23, 21, 0.06);
-  --line-strong: rgba(20, 23, 21, 0.22);
+  --line: rgba(20, 21, 19, 0.12);
+  --line-soft: rgba(20, 21, 19, 0.07);
+  --line-strong: rgba(20, 21, 19, 0.28);
 
-  /* Brand Accent — Botanical Emerald (refined QA signature, zero neon) */
-  --accent: #1b5e42;
-  --accent-hover: #144933;
-  --accent-soft: rgba(27, 94, 66, 0.09);
-  --accent-border: rgba(27, 94, 66, 0.24);
-  --accent-ink: #f7f4ee;
+  /* Brand Accent - Mineral Pine (restrained active & link signal) */
+  --accent: #1a563e;
+  --accent-hover: #12402d;
+  --accent-soft: rgba(26, 86, 62, 0.08);
+  --accent-border: rgba(26, 86, 62, 0.26);
+  --accent-ink: #f6f5f1;
 
-  /* Secondary Editorial Accent — Burnished Bronze */
-  --warm: #8c5f2d;
-  --warm-soft: rgba(140, 95, 45, 0.11);
-
-  /* Typography */
-  --f-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Typography - Figtree (self-hosted via figtree.css) + JetBrains Mono for tabular data */
+  --f-display: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Radii */
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 24px;
-  --r-xl: 32px;
+  /* Architectural Geometry */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
   --r-pill: 999px;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(20, 23, 21, 0.05), 0 4px 12px rgba(20, 23, 21, 0.04);
-  --shadow-md: 0 2px 6px rgba(20, 23, 21, 0.06), 0 16px 36px -12px rgba(20, 23, 21, 0.12);
-  --shadow-lg: 0 4px 12px rgba(20, 23, 21, 0.08), 0 28px 64px -18px rgba(20, 23, 21, 0.18);
-  --shadow-device: 0 20px 50px -15px rgba(20, 23, 21, 0.22), 0 0 0 1px rgba(20, 23, 21, 0.08);
+  /* Subtle Physical Elevation */
+  --shadow-sm: 0 1px 2px rgba(20, 21, 19, 0.06);
+  --shadow-md: 0 6px 24px -8px rgba(20, 21, 19, 0.14);
+  --shadow-lg: 0 18px 48px -18px rgba(20, 21, 19, 0.2);
+  --shadow-device: 0 14px 36px -14px rgba(20, 21, 19, 0.2), 0 0 0 1px rgba(20, 21, 19, 0.08);
 
   /* Layout */
-  --container: 1220px;
+  --container: 1320px;
   --container-narrow: 860px;
-  --gutter: clamp(20px, 4vw, 48px);
-  --header-h: 72px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --header-h: 64px;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 180ms;
-  --t-med: 340ms;
-  --t-slow: 640ms;
+  --t-fast: 160ms;
+  --t-med: 300ms;
+  --t-slow: 560ms;
 }
 
 html[data-theme='dark'] {
-  --bg: #0e110f;
-  --bg-elev: #151917;
-  --bg-subtle: #1c221e;
-  --bg-stage: #171d19;
-  --bg-glass: rgba(14, 17, 15, 0.78);
-  --bg-inverse: #f1ece1;
+  --bg: #111210;
+  --bg-elev: #181a17;
+  --bg-subtle: #20231f;
+  --bg-stage: #1a1d19;
+  --bg-glass: rgba(17, 18, 16, 0.9);
+  --bg-inverse: #f2f1ec;
 
-  --ink: #f1ece1;
-  --ink-2: #c6c1b5;
-  --ink-3: #959a91;
-  --ink-4: #656b63;
-  --ink-inverse: #0e110f;
+  --ink: #f2f1ec;
+  --ink-2: #c8c7c0;
+  --ink-3: #999b93;
+  --ink-4: #6c6f68;
+  --ink-inverse: #111210;
 
-  --line: rgba(241, 236, 225, 0.1);
-  --line-soft: rgba(241, 236, 225, 0.055);
-  --line-strong: rgba(241, 236, 225, 0.22);
+  --line: rgba(242, 241, 236, 0.13);
+  --line-soft: rgba(242, 241, 236, 0.07);
+  --line-strong: rgba(242, 241, 236, 0.3);
 
-  --accent: #6ec497;
-  --accent-hover: #86d3ab;
-  --accent-soft: rgba(110, 196, 151, 0.12);
-  --accent-border: rgba(110, 196, 151, 0.28);
-  --accent-ink: #0e110f;
+  --accent: #7ad1a5;
+  --accent-hover: #94deb8;
+  --accent-soft: rgba(122, 209, 165, 0.12);
+  --accent-border: rgba(122, 209, 165, 0.3);
+  --accent-ink: #111210;
 
-  --warm: #d4a86a;
-  --warm-soft: rgba(212, 168, 106, 0.12);
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.36), 0 20px 44px -12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.45), 0 32px 72px -16px rgba(0, 0, 0, 0.65);
-  --shadow-device: 0 26px 60px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(241, 236, 225, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 22px 54px -16px rgba(0, 0, 0, 0.7);
+  --shadow-device: 0 20px 48px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(242, 241, 236, 0.12);
 }

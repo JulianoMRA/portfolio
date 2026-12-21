@@ -13,17 +13,17 @@ const DeviceFrame = ({ project, compact = false }) => {
             <div className={`device-stage device-stage--colophon ${compact ? 'is-compact' : ''}`}>
                 <div className="specimen">
                     <div className="specimen__top">
-                        <span className="specimen__label">Editorial de Precisão</span>
+                        <span className="specimen__label">Pinboard / Index</span>
                         <span className="specimen__badge tnum">
-                            {theme === 'dark' ? 'Studio Charcoal' : 'Editorial Paper'} · {language.toUpperCase()}
+                            {theme === 'dark' ? 'Studio Slate' : 'Gallery Paper'} · {language.toUpperCase()}
                         </span>
                     </div>
 
                     <div className="specimen__type">
                         <span className="specimen__glyph">Aa</span>
                         <div className="specimen__fonts">
-                            <strong>Instrument Serif</strong>
-                            <span>Plus Jakarta Sans · JetBrains Mono</span>
+                            <strong>Figtree</strong>
+                            <span>JetBrains Mono · Tabular Numerals</span>
                         </div>
                     </div>
 

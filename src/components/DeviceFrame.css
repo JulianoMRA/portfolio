@@ -1,7 +1,7 @@
 .device-stage {
   position: relative;
-  border-radius: var(--r-lg);
-  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: var(--r-md);
+  padding: clamp(14px, 2vw, 22px);
   background: var(--bg-stage);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -11,13 +11,13 @@
 }
 
 .device-stage.is-compact {
-  padding: 14px;
-  border-radius: var(--r-md);
+  padding: 12px;
+  border-radius: var(--r-sm);
 }
 
 .device-window,
 .device-browser {
-  border-radius: var(--r-sm);
+  border-radius: var(--r-xs);
   overflow: hidden;
   box-shadow: var(--shadow-device);
   background: var(--bg-elev);

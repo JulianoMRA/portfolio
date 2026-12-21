@@ -1,5 +1,5 @@
 import { useLanguage } from '../contexts/LanguageContext'
-import { ParallaxStage, Reveal } from './MotionPrimitives'
+import { Reveal } from './MotionPrimitives'
 import './About.css'
 
 const About = () => {
@@ -10,26 +10,23 @@ const About = () => {
             <div className="container">
                 <div className="about__layout">
                     <Reveal className="about__portrait-col">
-                        <ParallaxStage offset={18}>
-                            <figure className="portrait-frame">
-                                <div className="portrait-frame__img-wrap">
-                                    <img
-                                        src="/foto-perfil.jpg"
-                                        alt="Juliano Alencar"
-                                        loading="lazy"
-                                    />
-                                </div>
-                                <figcaption className="portrait-frame__caption">
-                                    <span>{t('about.caption')}</span>
-                                </figcaption>
-                            </figure>
-                        </ParallaxStage>
+                        <figure className="portrait-print">
+                            <div className="portrait-print__media">
+                                <img
+                                    src="/foto-perfil.jpg"
+                                    alt="Juliano Alencar"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <figcaption className="portrait-print__caption">
+                                {t('about.caption')}
+                            </figcaption>
+                        </figure>
                     </Reveal>
 
-                    <Reveal delay={0.1} className="about__text-col">
-                        <span className="eyebrow">{t('about.eyebrow')}</span>
+                    <Reveal delay={0.08} className="about__text-col">
                         <h2 className="section-title about__title">
-                            {t('about.titleA')} <em>{t('about.titleAccent')}</em>
+                            {t('about.titleA')} {t('about.titleAccent')}
                         </h2>
                         <div className="about__prose">
                             <p>{t('about.p1')}</p>

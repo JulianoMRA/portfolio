@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowLeft, Menu, Moon, Sun, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useTheme } from '../contexts/ThemeContext'
 import { EASE_EDITORIAL } from '../lib/motion'
@@ -26,7 +26,7 @@ const Header = ({ activeSection }) => {
     const mobileOpen = openForPath === location.pathname
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 18)
+        const onScroll = () => setScrolled(window.scrollY > 12)
         onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
@@ -51,14 +51,13 @@ const Header = ({ activeSection }) => {
             <div className="container site-header__inner">
                 <Link
                     to="/"
+                    rel="home"
                     className="site-header__brand"
                     onClick={() => {
                         if (isHome) window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
                 >
-                    <span className="site-header__brand-name">
-                        Juliano <em>Alencar</em>
-                    </span>
+                    Juliano Alencar
                 </Link>
 
                 <nav className="site-header__nav" aria-label="Principal">
@@ -72,21 +71,13 @@ const Header = ({ activeSection }) => {
                                     onClick={(e) => handleSectionClick(e, item.id)}
                                     className={`site-header__link ${isActive ? 'is-active' : ''}`}
                                 >
-                                    <span>{t(item.key)}</span>
-                                    {isActive && (
-                                        <motion.span
-                                            layoutId="nav-active-pill"
-                                            className="site-header__pill"
-                                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                                        />
-                                    )}
+                                    {t(item.key)}
                                 </a>
                             )
                         })
                     ) : (
-                        <Link to="/" className="site-header__back">
-                            <ArrowLeft size={15} strokeWidth={2} />
-                            <span>{t('nav.backHome')}</span>
+                        <Link to="/" className="site-header__link is-active">
+                            {t('nav.backHome')}
                         </Link>
                     )}
                 </nav>
@@ -98,26 +89,9 @@ const Header = ({ activeSection }) => {
                         onClick={toggleLanguage}
                         aria-label={t('nav.langSwitch')}
                     >
-                        <span className={`lang-switch__opt ${language === 'pt' ? 'is-active' : ''}`}>
-                            PT
-                            {language === 'pt' && (
-                                <motion.span
-                                    layoutId="lang-thumb"
-                                    className="lang-switch__thumb"
-                                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                />
-                            )}
-                        </span>
-                        <span className={`lang-switch__opt ${language === 'en' ? 'is-active' : ''}`}>
-                            EN
-                            {language === 'en' && (
-                                <motion.span
-                                    layoutId="lang-thumb"
-                                    className="lang-switch__thumb"
-                                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                />
-                            )}
-                        </span>
+                        <span className={language === 'pt' ? 'is-active' : ''}>PT</span>
+                        <span aria-hidden="true">/</span>
+                        <span className={language === 'en' ? 'is-active' : ''}>EN</span>
                     </button>
 
                     <button
@@ -126,28 +100,25 @@ const Header = ({ activeSection }) => {
                         onClick={toggleTheme}
                         aria-label={theme === 'dark' ? t('nav.themeToLight') : t('nav.themeToDark')}
                     >
-                        <AnimatePresence mode="wait" initial={false}>
-                            <motion.span
-                                key={theme}
-                                className="theme-btn__icon"
-                                initial={{ rotate: -45, opacity: 0, scale: 0.7 }}
-                                animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                                exit={{ rotate: 45, opacity: 0, scale: 0.7 }}
-                                transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-                            >
-                                {theme === 'dark' ? <Sun size={16} strokeWidth={1.9} /> : <Moon size={16} strokeWidth={1.9} />}
-                            </motion.span>
-                        </AnimatePresence>
+                        {theme === 'dark' ? (
+                            <Sun size={16} strokeWidth={1.8} />
+                        ) : (
+                            <Moon size={16} strokeWidth={1.8} />
+                        )}
                     </button>
 
                     <button
                         type="button"
                         className="mobile-toggle"
-                        onClick={() => setOpenForPath((prev) => (prev === location.pathname ? null : location.pathname))}
+                        onClick={() =>
+                            setOpenForPath((prev) =>
+                                prev === location.pathname ? null : location.pathname
+                            )
+                        }
                         aria-expanded={mobileOpen}
                         aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
                     >
-                        {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+                        {mobileOpen ? <X size={18} /> : <Menu size={18} />}
                     </button>
                 </div>
             </div>
@@ -156,10 +127,10 @@ const Header = ({ activeSection }) => {
                 {mobileOpen && (
                     <motion.div
                         className="mobile-drawer"
-                        initial={{ opacity: 0, y: -10 }}
+                        initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
                     >
                         <div className="container mobile-drawer__list">
                             {NAV_ITEMS.map((item) => (

@@ -42,7 +42,7 @@ export const UI = {
             liveLabel: 'Em produção',
             moreEyebrow: 'Mais entregas',
             moreTitle: 'Outras aplicações publicadas.',
-            moreLead: 'Sistemas multiplayer em tempo real, páginas de alta performance e ferramental próprio de engenharia.',
+            moreLead: 'Aplicações web, sistemas desktop offline, CLIs em Python e ferramental próprio de engenharia.',
         },
         experience: {
             eyebrow: 'Trajetória',
@@ -152,7 +152,7 @@ export const UI = {
             liveLabel: 'Live in production',
             moreEyebrow: 'More shipped work',
             moreTitle: 'Additional published applications.',
-            moreLead: 'Real-time multiplayer systems, high-conversion web builds, and custom engineering tooling.',
+            moreLead: 'Web applications, offline desktop systems, Python CLIs, and custom engineering tooling.',
         },
         experience: {
             eyebrow: 'Experience',

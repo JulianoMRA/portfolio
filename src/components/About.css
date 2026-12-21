@@ -1,45 +1,34 @@
 .about__layout {
   display: grid;
-  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 76px);
-  align-items: center;
+  grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
 }
 
-.portrait-frame {
+.portrait-print {
   margin: 0;
-  padding: 14px;
-  border-radius: var(--r-xl);
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.portrait-frame__img-wrap {
-  border-radius: calc(var(--r-xl) - 10px);
+.portrait-print__media {
+  aspect-ratio: 4 / 4.6;
   overflow: hidden;
-  aspect-ratio: 4 / 4.4;
+  border-radius: var(--r-xs);
   background: var(--bg-stage);
+  border: 1px solid var(--line);
 }
 
-.portrait-frame__img-wrap img {
+.portrait-print__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  transition: transform var(--t-slow) var(--ease-editorial);
 }
 
-.portrait-frame:hover .portrait-frame__img-wrap img {
-  transform: scale(1.03);
-}
-
-.portrait-frame__caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 6px 2px;
-  font-size: 0.82rem;
-  font-weight: 500;
+.portrait-print__caption {
+  font-size: 0.86rem;
   color: var(--ink-3);
 }
 
@@ -47,23 +36,24 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 24px;
+  padding-top: clamp(0px, 2vw, 24px);
 }
 
 .about__title {
-  max-width: 15ch;
+  max-width: 18ch;
 }
 
 .about__prose {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 60ch;
+  max-width: 58ch;
 }
 
 .about__prose p {
   font-size: 1.02rem;
-  line-height: 1.72;
+  line-height: 1.68;
   color: var(--ink-2);
 }
 
@@ -75,10 +65,10 @@
 @media (max-width: 860px) {
   .about__layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 28px;
   }
 
   .about__portrait-col {
-    max-width: 340px;
+    max-width: 320px;
   }
 }
